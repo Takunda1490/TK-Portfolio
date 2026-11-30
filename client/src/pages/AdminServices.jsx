@@ -162,7 +162,7 @@ export default function AdminServices() {
       <div className="container">
         <div className="admin-page-header">
           <h2>Services</h2>
-          <button type="button" className="btn-submit" onClick={handleAdd}>
+          <button type="button" className="btn btn-primary" onClick={handleAdd}>
             Add Service
           </button>
         </div>
@@ -223,7 +223,7 @@ export default function AdminServices() {
                 <button type="button" className="btn-link" onClick={() => setDeleteId(null)}>
                   Cancel
                 </button>
-                <button type="button" className="btn-submit btn-delete" onClick={() => handleDelete(deleteId)}>
+                <button type="button" className="btn btn-submit btn-delete" onClick={() => handleDelete(deleteId)}>
                   Delete
                 </button>
               </div>
@@ -289,7 +289,7 @@ export default function AdminServices() {
                   <button type="button" className="btn-link" onClick={() => setOpen(false)}>
                     Cancel
                   </button>
-                  <button type="submit" className="btn-submit" disabled={submitting}>
+                  <button type="submit" className="btn btn-primary" disabled={submitting}>
                     {submitting ? 'Saving…' : editingId ? 'Update Service' : 'Create Service'}
                   </button>
                 </div>

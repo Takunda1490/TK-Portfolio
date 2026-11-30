@@ -71,7 +71,7 @@ export default function Contact() {
             </p>
             <button
               type="button"
-              className="btn-reset"
+              className="btn btn-ghost"
               onClick={() => setSubmitted(false)}
             >
               Send another message
@@ -164,7 +164,7 @@ export default function Contact() {
             </div>
             <button
               type="submit"
-              className="btn-submit"
+              className="btn btn-primary"
               disabled={submitting}
             >
               {submitting ? 'Sending...' : 'Send Message'}

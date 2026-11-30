@@ -105,7 +105,7 @@ export default function AdminMessages() {
                 </p>
                 <p className="message-body">{selected.body}</p>
                 <div className="modal-actions">
-                  <a href={`mailto:${selected.email}?subject=Re: ${encodeURIComponent(selected.subject || '')}`} className="btn-submit">
+                  <a href={`mailto:${selected.email}?subject=Re: ${encodeURIComponent(selected.subject || '')}`} className="btn btn-primary">
                     Reply
                   </a>
                   <button type="button" className="btn-link" onClick={() => handleToggleRead(selected)}>
@@ -128,7 +128,7 @@ export default function AdminMessages() {
               <p>This cannot be undone.</p>
               <div className="modal-actions">
                 <button type="button" className="btn-link" onClick={() => setDeleteId(null)}>Cancel</button>
-                <button type="button" className="btn-submit btn-delete" onClick={() => handleDelete(deleteId)}>Delete</button>
+                <button type="button" className="btn btn-submit btn-delete" onClick={() => handleDelete(deleteId)}>Delete</button>
               </div>
             </div>
           </div>

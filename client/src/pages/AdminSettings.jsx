@@ -104,7 +104,7 @@ export default function AdminSettings() {
             ))}
           </div>
 
-          <button type="submit" className="btn-submit" disabled={submitting}>
+          <button type="submit" className="btn btn-primary" disabled={submitting}>
             {submitting ? 'Saving…' : 'Save Settings'}
           </button>
         </form>

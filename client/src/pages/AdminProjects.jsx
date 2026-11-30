@@ -211,7 +211,7 @@ export default function AdminProjects() {
       <div className="container">
         <div className="admin-page-header">
           <h2>Projects</h2>
-          <button type="button" className="btn-submit" onClick={handleAdd}>
+          <button type="button" className="btn btn-primary" onClick={handleAdd}>
             Add Project
           </button>
         </div>
@@ -282,7 +282,7 @@ export default function AdminProjects() {
                 <button type="button" className="btn-link" onClick={() => setDeleteId(null)}>
                   Cancel
                 </button>
-                <button type="button" className="btn-submit btn-delete" onClick={() => handleDelete(deleteId)}>
+                <button type="button" className="btn btn-submit btn-delete" onClick={() => handleDelete(deleteId)}>
                   Delete
                 </button>
               </div>
@@ -425,7 +425,7 @@ export default function AdminProjects() {
                   <button type="button" className="btn-link" onClick={() => setOpen(false)}>
                     Cancel
                   </button>
-                  <button type="submit" className="btn-submit" disabled={submitting}>
+                  <button type="submit" className="btn btn-primary" disabled={submitting}>
                     {submitting ? 'Saving…' : editingId ? 'Update Project' : 'Create Project'}
                   </button>
                 </div>

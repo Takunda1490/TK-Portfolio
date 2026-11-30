@@ -1,0 +1,85 @@
+/* Reset */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--line-height-normal);
+  color: var(--text);
+  scroll-margin-top: 80px; /* offset for fixed header */
+}
+
+body {
+  position: relative;
+  background-color: var(--bg-dark);
+  background-image:
+    linear-gradient(135deg, #050a0f 0%, #0a121a 50%, #050a0f 100%);
+  color: var(--text);
+  overflow-x: hidden;
+  margin: 0;
+}
+
+/* High-contrast animated grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    radial-gradient(350px circle at 100% 0%, rgb(154, 22, 249), transparent 100%),
+    var(--bg-grain),
+    radial-gradient(350px circle at 0% 0%, rgb(154, 22, 249), transparent 100%);
+  background-repeat: no-repeat, repeat;
+  background-size: auto, 200px 200px;
+  animation: grain 0.15s steps(2) infinite;
+}
+
+@keyframes grain {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 100% 100%;
+  }
+}
+
+/* Skip link for keyboard users */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--accent);
+  color: var(--bg-dark);
+  padding: 8px;
+  z-index: 1000;
+  text-decoration: none;
+  border-radius: 4px;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+/* Base typography */
+h1, h2, h3, h4, h5, h6, .logo {
+  font-family: var(--font-heading);
+  line-height: var(--line-height-tight);
+}
+
+h1 { font-size: var(--text-5xl); font-weight: 800; }
+h2 { font-size: var(--text-3xl); font-weight: 700; }
+h3 { font-size: var(--text-2xl); font-weight: 700; }
+h4 { font-size: var(--text-xl); font-weight: 600; }
+p { margin: 0 0 1rem 0; }
+
+/* Accessibility: focus-visible */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}

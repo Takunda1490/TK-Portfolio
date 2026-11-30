@@ -1,0 +1,48 @@
+/* About page */
+.accent {
+  color: var(--accent);
+}
+
+.social-icon {
+  font-size: 20px;
+}
+
+.skills-section {
+  margin-top: 32px;
+}
+
+.skills-section h3 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.skill-category {
+  margin-bottom: 24px;
+}
+
+.skill-category h4 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.btn-resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  background: var(--accent);
+  color: var(--bg-dark);
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: opacity 0.2s;
+}
+
+.btn-resume:hover {
+  opacity: 0.9;
+}

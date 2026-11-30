@@ -14,9 +14,19 @@ export default function ProjectCard({ project }) {
             className="project-card-cover"
             loading="lazy"
             decoding="async"
+            onError={(e) => {
+              e.target.src = '/images/paozsite.png';
+              e.target.alt = project.title + ' (fallback image)';
+            }}
           />
         ) : (
-          <div className="project-card-cover-placeholder" />
+          <img
+            src="/images/paozsite.png"
+            alt={project.title + ' (placeholder)'}
+            className="project-card-cover"
+            loading="lazy"
+            decoding="async"
+          />
         )}
       </div>
       <div className="project-card-content">

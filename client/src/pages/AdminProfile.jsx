@@ -213,7 +213,7 @@ export default function AdminProfile() {
             />
           </div>
 
-          <button type="submit" className="btn-submit" disabled={submitting}>
+          <button type="submit" className="btn btn-primary" disabled={submitting}>
             {submitting ? 'Saving…' : 'Save Profile'}
           </button>
         </form>

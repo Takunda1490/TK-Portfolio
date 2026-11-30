@@ -63,7 +63,7 @@ export default function AdminLayout() {
       )}
 
       <button
-        className="menu-toggle"
+        className="admin__menu-toggle"
         onClick={() => setOpen((prev) => !prev)}
         aria-label="Toggle sidebar"
         aria-expanded={open}

@@ -5,11 +5,36 @@ import Skeleton from '../components/Skeleton';
 import { SkeletonBlock } from '../components/Skeleton';
 import ErrorState from '../components/ErrorState';
 
+/* ---------- Placeholder content (shown when API is unavailable) ---------- */
+const PLACEHOLDER_PROJECTS = [
+  {
+    id: 'proj-paoz-victory',
+    title: 'PAOZ Victory Tabernacle Chikanga',
+    description:
+      'A single-page church website showcasing a modern frontend built with React.js. Features a clean, responsive design for the Victory Tabernacle Chikanga congregation.',
+    tech_stack: ['React', 'PostgreSQL'],
+    cover_image: '/images/paozsite.png',
+    live_url: 'https://paoz-victory-tabernacle-chikanga.pages.dev/',
+    repo_url: 'https://github.com/Takunda1490/PAOZ-Victory-Chikanga',
+  },
+  {
+    id: 'proj-gg-accommodation',
+    title: 'GG Accommodation',
+    description:
+      'A real estate management system demonstrating OOP principles using C# and ASP.NET on the backend with a React frontend. Built using clean architecture principles.',
+    tech_stack: ['React', 'C#', 'ASP.NET', 'PostgreSQL'],
+    cover_image: '/images/ggaccommsite.png',
+    live_url: 'https://ggaccommodation.pages.dev/',
+    repo_url: 'https://github.com/Takunda1490/GG-Accommodation-Real-Estate',
+  },
+];
+
 export default function Projects() {
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [activeFilter, setActiveFilter] = useState('All');
+  const [usePlaceholder, setUsePlaceholder] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -17,12 +42,20 @@ export default function Projects() {
       try {
         const data = await fetchProjects();
         if (!cancelled) {
-          setProjects(data);
+          if (data && data.length > 0) {
+            setProjects(data);
+            setUsePlaceholder(false);
+          } else {
+            setProjects(PLACEHOLDER_PROJECTS);
+            setUsePlaceholder(true);
+          }
           setError(null);
         }
       } catch (err) {
         if (!cancelled) {
-          setError(err.message);
+          setUsePlaceholder(true);
+          setProjects(PLACEHOLDER_PROJECTS);
+          setError(null);
         }
       } finally {
         if (!cancelled) setLoading(false);
@@ -83,7 +116,7 @@ export default function Projects() {
     );
   }
 
-  if (error) {
+  if (error && !usePlaceholder) {
     return (
       <section className="page projects">
         <div className="container">
@@ -94,7 +127,7 @@ export default function Projects() {
     );
   }
 
-  const visible = filteredProjects.length
+  const activeProjects = filteredProjects.length
     ? filteredProjects
     : projects.length
     ? []
@@ -128,7 +161,7 @@ export default function Projects() {
             {activeFilter !== 'All' && (
               <button
                 type="button"
-                className="btn-reset-filter"
+                className="btn btn-sm btn-outline"
                 onClick={() => setActiveFilter('All')}
               >
                 Show all projects
@@ -136,9 +169,11 @@ export default function Projects() {
             )}
           </div>
         ) : (
-          <div className="projects-grid">{visible.map((p) => (
-            <ProjectCard key={p.id} project={p} />
-          ))}</div>
+          <div className="projects-grid">
+            {activeProjects.map((p) => (
+              <ProjectCard key={p.id} project={p} />
+            ))}
+          </div>
         )}
       </div>
     </section>
