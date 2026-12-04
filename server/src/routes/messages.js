@@ -22,48 +22,59 @@ const transporter = nodemailer.createTransport({
     user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASS,
   },
+  connectionTimeout: 10000, // 10s to connect
+  greetingTimeout: 10000, // 10s for SMTP greeting
+  socketTimeout: 15000, // 15s for socket inactivity
 });
+
+// Helper: send mail with a timeout so it never hangs forever
+function sendMailWithTimeout(mailOptions, timeoutMs = 15000) {
+  return Promise.race([
+    transporter.sendMail(mailOptions),
+    new Promise((_, reject) =>
+      setTimeout(() => reject(new Error("Email send timed out")), timeoutMs),
+    ),
+  ]);
+}
 
 // POST /api/contact  (public, rate-limited) -> save message + notify admin + auto-reply visitor
 router.post('/contact', contactLimiter, async (req, res, next) => {
   try {
     const { name, email, subject, body } = req.body || {};
     if (!name || !email || !body) {
-      return res.status(400).json({ error: 'name, email and body required' });
+      return res.status(400).json({ error: "name, email and body required" });
     }
 
     const [r] = await pool.query(
-      'INSERT INTO messages (name, email, subject, body) VALUES (?, ?, ?, ?)',
-      [name, email, subject || null, body]
+      "INSERT INTO messages (name, email, subject, body) VALUES (?, ?, ?, ?)",
+      [name, email, subject || null, body],
     );
 
-    // Notify admin of new message
-    try {
-      await transporter.sendMail({
-        from: process.env.SMTP_FROM,
-        to: process.env.ADMIN_NOTIFY_EMAIL || process.env.SMTP_USER,
-        subject: `New contact message: ${subject || '(no subject)'}`,
-        text: `From: ${name} <${email}>\n\n${body}`,
-        html: `<p><strong>From:</strong> ${name} &lt;${email}&gt;</p><p>${String(body).replace(/\n/g, '<br>')}</p>`,
-      });
-    } catch (mailErr) {
-      console.error('Admin notification email failed:', mailErr.message);
-    }
+    // Notify admin of new message (fire-and-forget, don't block response)
+    sendMailWithTimeout({
+      from: process.env.SMTP_FROM,
+      to: process.env.ADMIN_NOTIFY_EMAIL || process.env.SMTP_USER,
+      subject: `New contact message: ${subject || "(no subject)"}`,
+      text: `From: ${name} <${email}>\n\n${body}`,
+      html: `<p><strong>From:</strong> ${name} &lt;${email}&gt;</p><p>${String(body).replace(/\n/g, "<br>")}</p>`,
+    }).catch((mailErr) =>
+      console.error("Admin notification email failed:", mailErr.message),
+    );
 
-    // Auto-reply to visitor (optional)
-    try {
-      await transporter.sendMail({
-        from: process.env.SMTP_FROM,
-        to: email,
-        subject: 'Thanks for reaching out — TK Portfolio',
-        text: `Hi ${name},\n\nThanks for your message. I'll get back to you soon.\n\n— TK`,
-        html: `<p>Hi ${name},</p><p>Thanks for your message. I'll get back to you soon.</p><p>— TK</p>`,
-      });
-    } catch (mailErr) {
-      console.error('Auto-reply email failed:', mailErr.message);
-    }
+    // Auto-reply to visitor (fire-and-forget)
+    sendMailWithTimeout({
+      from: process.env.SMTP_FROM,
+      to: email,
+      subject: "Thanks for reaching out — TK Portfolio",
+      text: `Hi ${name},\n\nThanks for your message. I'll get back to you soon.\n\n— TK`,
+      html: `<p>Hi ${name},</p><p>Thanks for your message. I'll get back to you soon.</p><p>— TK</p>`,
+    }).catch((mailErr) =>
+      console.error("Auto-reply email failed:", mailErr.message),
+    );
 
-    const [rows] = await pool.query('SELECT * FROM messages WHERE id = ?', [r.insertId]);
+    const [rows] = await pool.query("SELECT * FROM messages WHERE id = ?", [
+      r.insertId,
+    ]);
     res.status(201).json({ message: rows[0] });
   } catch (e) { next(e); }
 });
