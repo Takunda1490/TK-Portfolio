@@ -31,7 +31,7 @@ const ICON_MAP = {
 };
 
 function SocialIcon({ iconName }) {
-  const Icon = ICON_MAP[iconName] || Mail;
+  const Icon = ICON_MAP[iconName] || FaEnvelope;
   return <Icon size={20} />;
 }
 
