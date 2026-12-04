@@ -14,6 +14,7 @@ import servicesRoutes from './routes/services.js';
 import skillsRoutes from './routes/skills.js';
 import socialLinksRoutes from './routes/social_links.js';
 import messagesRoutes from './routes/messages.js';
+import uploadRoutes from "./routes/upload.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -44,6 +45,7 @@ app.use('/api/services', servicesRoutes);
 app.use('/api/skills', skillsRoutes);
 app.use('/api/social-links', socialLinksRoutes);
 app.use('/api', messagesRoutes);
+app.use("/api/upload", uploadRoutes);
 
 if (IS_PRODUCTION) {
   const clientDist = path.join(__dirname, '../../client/dist');

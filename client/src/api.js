@@ -187,29 +187,17 @@ export const updateSettings = (settings) =>
   }).then((r) => r.settings);
 
 /**
- * Upload a file to ImageKit via the REST upload endpoint.
- * Requires VITE_IMAGEKIT_PUBLIC_KEY and VITE_IMAGEKIT_PRIVATE_KEY to be exposed
- * to the client (set them in client/.env as VITE_* variables). Falls back
- * gracefully so the form can still accept an ImageKit URL directly.
+ * Upload a file to ImageKit via the REST upload endpoint..
  */
 export const uploadToImageKit = async (file) => {
-  const publicKey = import.meta.env.VITE_IMAGEKIT_PUBLIC_KEY;
-  const privateKey = import.meta.env.VITE_IMAGEKIT_PRIVATE_KEY;
-  if (!publicKey || !privateKey) {
-    throw new Error('ImageKit credentials not configured for client uploads');
-  }
   const formData = new FormData();
-  formData.append('file', file);
-  formData.append('fileName', file.name);
-  formData.append('useUniqueFileName', 'true');
-  const res = await fetch('https://upload.imagekit.io/api/v1/files/upload', {
-    method: 'POST',
-    headers: {
-      Authorization: `Basic ${btoa(`${publicKey}:${privateKey}`)}`,
-    },
+  formData.append("file", file);
+  const res = await fetch(`${API_BASE}/upload`, {
+    method: "POST",
+    credentials: "include",
     body: formData,
   });
-  if (!res.ok) throw new Error(`ImageKit upload failed: ${res.status}`);
+  if (!res.ok) throw new Error(`Upload failed: ${res.status}`);
   const data = await res.json();
   return data.url;
 };
