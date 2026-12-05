@@ -1,10 +1,10 @@
 /* Page shell */
 .page {
-  min-height: 100dvh;
+  min-height: 75dvh;
+  min-height: 75dvh;
   display: flex;
   flex-direction: column;
-  padding-top: 80px; /* offset for fixed header */
-  padding-bottom: 120px; /* space for footer + back-to-top button */
+  padding-top: var(--header-height); /* space for footer + back-to-top button */
 }
 
 .shell {
@@ -14,10 +14,11 @@
 }
 
 .page-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  min-height: 100dvh;
-  padding-top: 80px; /* offset for fixed header */
+  padding-top: var(--header-height);
 }
 
 /* Section helpers */
