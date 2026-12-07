@@ -6,6 +6,36 @@ import {
   updateSocialLink,
   deleteSocialLink,
 } from '../api';
+import {
+  FaGithub,
+  FaLinkedin,
+  FaTwitter,
+  FaInstagram,
+  FaFacebook,
+  FaYoutube,
+  FaCodepen,
+  FaGitlab,
+  FaEnvelope,
+  FaGlobe,
+} from "react-icons/fa";
+
+const SOCIAL_ICON_MAP = {
+  github: FaGithub,
+  linkedin: FaLinkedin,
+  twitter: FaTwitter,
+  instagram: FaInstagram,
+  facebook: FaFacebook,
+  youtube: FaYoutube,
+  codepen: FaCodepen,
+  gitlab: FaGitlab,
+  email: FaEnvelope,
+  website: FaGlobe,
+};
+
+function SocialIcon({ icon }) {
+  const Icon = SOCIAL_ICON_MAP[icon] || FaGlobe;
+  return <Icon size={20} />;
+}
 
 const ICONS = [
   'github', 'linkedin', 'twitter', 'instagram', 'facebook', 'youtube',
@@ -146,12 +176,9 @@ export default function AdminSocial() {
 
         <div className="project-list">
           {links.map((link, index) => (
-            <div
-              key={link.id}
-              className={`project-list-item`}
-            >
+            <div key={link.id} className={`project-list-item`}>
               <div className="project-list-cover">
-                <span className="service-icon">{iconLabel(link.icon)}</span>
+                <SocialIcon icon={link.icon} />{" "}
               </div>
               <div className="project-list-info">
                 <h3 className="project-list-title">{link.platform}</h3>
@@ -165,7 +192,11 @@ export default function AdminSocial() {
                 </a>
               </div>
               <div className="project-list-actions">
-                <button type="button" className="btn-link" onClick={() => handleEdit(link)}>
+                <button
+                  type="button"
+                  className="btn-link"
+                  onClick={() => handleEdit(link)}
+                >
                   Edit
                 </button>
                 <button
@@ -194,10 +225,18 @@ export default function AdminSocial() {
               <h3>Delete social link?</h3>
               <p>This cannot be undone.</p>
               <div className="modal-actions">
-                <button type="button" className="btn-link" onClick={() => setDeleteId(null)}>
+                <button
+                  type="button"
+                  className="btn-link"
+                  onClick={() => setDeleteId(null)}
+                >
                   Cancel
                 </button>
-                <button type="button" className="btn btn-submit btn-delete" onClick={() => handleDelete(deleteId)}>
+                <button
+                  type="button"
+                  className="btn btn-submit btn-delete"
+                  onClick={() => handleDelete(deleteId)}
+                >
                   Delete
                 </button>
               </div>
@@ -208,15 +247,17 @@ export default function AdminSocial() {
         {open && (
           <div className="modal-overlay" onClick={() => setOpen(false)}>
             <div className="modal" onClick={(e) => e.stopPropagation()}>
-              <h2>{editingId ? 'Edit Social Link' : 'Add Social Link'}</h2>
+              <h2>{editingId ? "Edit Social Link" : "Add Social Link"}</h2>
               <form onSubmit={handleSubmit} noValidate>
                 <div className="form-group">
-                  <label htmlFor="platform">Platform <span className="required">*</span></label>
+                  <label htmlFor="platform">
+                    Platform <span className="required">*</span>
+                  </label>
                   <input
                     id="platform"
                     type="text"
                     value={form.platform}
-                    onChange={handleChange('platform')}
+                    onChange={handleChange("platform")}
                     placeholder="e.g. GitHub"
                     required
                     disabled={submitting}
@@ -224,12 +265,14 @@ export default function AdminSocial() {
                 </div>
 
                 <div className="form-group">
-                  <label htmlFor="url">URL <span className="required">*</span></label>
+                  <label htmlFor="url">
+                    URL <span className="required">*</span>
+                  </label>
                   <input
                     id="url"
                     type="url"
                     value={form.url}
-                    onChange={handleChange('url')}
+                    onChange={handleChange("url")}
                     placeholder="https://github.com/username"
                     required
                     disabled={submitting}
@@ -243,19 +286,15 @@ export default function AdminSocial() {
                       <button
                         key={icon}
                         type="button"
-                        className={`icon-chip ${form.icon === icon ? 'active' : ''}`}
+                        className={`icon-chip ${form.icon === icon ? "active" : ""}`}
                         onClick={() => setForm((prev) => ({ ...prev, icon }))}
                         aria-pressed={form.icon === icon}
                       >
-                        {iconLabel(icon)}
+                        <SocialIcon icon={icon} />
                       </button>
                     ))}
                   </div>
-                  <input
-                    id="icon"
-                    type="hidden"
-                    value={form.icon}
-                  />
+                  <input id="icon" type="hidden" value={form.icon} />
                 </div>
 
                 <div className="form-group">
@@ -264,18 +303,30 @@ export default function AdminSocial() {
                     id="order"
                     type="number"
                     value={form.order}
-                    onChange={handleChange('order')}
+                    onChange={handleChange("order")}
                     placeholder="0"
                     disabled={submitting}
                   />
                 </div>
 
                 <div className="modal-actions">
-                  <button type="button" className="btn-link" onClick={() => setOpen(false)}>
+                  <button
+                    type="button"
+                    className="btn-link"
+                    onClick={() => setOpen(false)}
+                  >
                     Cancel
                   </button>
-                  <button type="submit" className="btn btn-primary" disabled={submitting}>
-                    {submitting ? 'Saving…' : editingId ? 'Update Social Link' : 'Create Social Link'}
+                  <button
+                    type="submit"
+                    className="btn btn-primary"
+                    disabled={submitting}
+                  >
+                    {submitting
+                      ? "Saving…"
+                      : editingId
+                        ? "Update Social Link"
+                        : "Create Social Link"}
                   </button>
                 </div>
               </form>
@@ -285,21 +336,4 @@ export default function AdminSocial() {
       </div>
     </section>
   );
-}
-
-function iconLabel(icon) {
-  const map = {
-    github: '🐙',
-    linkedin: '💼',
-    twitter: '𝕏',
-    instagram: '📷',
-    facebook: 'f',
-    youtube: '▶️',
-    'stack-overflow': '➕',
-    codepen: '🖊️',
-    gitlab: '🦊',
-    email: '✉️',
-    website: '🌐',
-  };
-  return map[icon] || icon;
 }

@@ -7,6 +7,34 @@ import {
   deleteService,
   reorderServices,
 } from '../api';
+import {
+  FaCode,
+  FaPencilRuler,
+  FaCodeBranch,
+  FaMobile,
+  FaBolt,
+  FaServer,
+  FaFileImage,
+  FaMicrophone,
+  FaDatabase,
+} from "react-icons/fa";
+
+const SERVICE_ICON_MAP = {
+  code: FaCode,
+  design: FaPencilRuler,
+  api: FaCodeBranch,
+  mobile: FaMobile,
+  performance: FaBolt,
+  deployment: FaServer,
+  poster: FaFileImage,
+  audio: FaMicrophone,
+  database: FaDatabase,
+};
+
+function ServiceIcon({ icon }) {
+  const Icon = SERVICE_ICON_MAP[icon] || FaCode;
+  return <Icon size={20} />;
+}
 
 const INITIAL_FORM = { title: '', description: '', icon: '', order: 0 };
 
@@ -175,14 +203,14 @@ export default function AdminServices() {
           {services.map((service, index) => (
             <div
               key={service.id}
-              className={`project-list-item ${reorderDragging === index ? 'dragging' : ''}`}
+              className={`project-list-item ${reorderDragging === index ? "dragging" : ""}`}
               draggable
               onDragStart={(e) => onDragStart(e, index)}
               onDragOver={onDragOver}
               onDrop={(e) => onDrop(e, index)}
             >
               <div className="project-list-cover">
-                <span className="service-icon">{service.icon || '⚡'}</span>
+                <ServiceIcon icon={service.icon} />{" "}
               </div>
               <div className="project-list-info">
                 <h3 className="project-list-title">{service.title}</h3>
@@ -191,7 +219,11 @@ export default function AdminServices() {
                 )}
               </div>
               <div className="project-list-actions">
-                <button type="button" className="btn-link" onClick={() => handleEdit(service)}>
+                <button
+                  type="button"
+                  className="btn-link"
+                  onClick={() => handleEdit(service)}
+                >
                   Edit
                 </button>
                 <button
@@ -220,10 +252,18 @@ export default function AdminServices() {
               <h3>Delete service?</h3>
               <p>This cannot be undone.</p>
               <div className="modal-actions">
-                <button type="button" className="btn-link" onClick={() => setDeleteId(null)}>
+                <button
+                  type="button"
+                  className="btn-link"
+                  onClick={() => setDeleteId(null)}
+                >
                   Cancel
                 </button>
-                <button type="button" className="btn btn-submit btn-delete" onClick={() => handleDelete(deleteId)}>
+                <button
+                  type="button"
+                  className="btn btn-submit btn-delete"
+                  onClick={() => handleDelete(deleteId)}
+                >
                   Delete
                 </button>
               </div>
@@ -234,15 +274,17 @@ export default function AdminServices() {
         {open && (
           <div className="modal-overlay" onClick={() => setOpen(false)}>
             <div className="modal" onClick={(e) => e.stopPropagation()}>
-              <h2>{editingId ? 'Edit Service' : 'Add Service'}</h2>
+              <h2>{editingId ? "Edit Service" : "Add Service"}</h2>
               <form onSubmit={handleSubmit} noValidate>
                 <div className="form-group">
-                  <label htmlFor="title">Title <span className="required">*</span></label>
+                  <label htmlFor="title">
+                    Title <span className="required">*</span>
+                  </label>
                   <input
                     id="title"
                     type="text"
                     value={form.title}
-                    onChange={handleChange('title')}
+                    onChange={handleChange("title")}
                     placeholder="Service title"
                     required
                     disabled={submitting}
@@ -255,7 +297,7 @@ export default function AdminServices() {
                     id="description"
                     rows={3}
                     value={form.description}
-                    onChange={handleChange('description')}
+                    onChange={handleChange("description")}
                     placeholder="What you offer"
                     disabled={submitting}
                   />
@@ -267,7 +309,7 @@ export default function AdminServices() {
                     id="icon"
                     type="text"
                     value={form.icon}
-                    onChange={handleChange('icon')}
+                    onChange={handleChange("icon")}
                     placeholder="e.g. ⚡"
                     disabled={submitting}
                   />
@@ -279,18 +321,30 @@ export default function AdminServices() {
                     id="order"
                     type="number"
                     value={form.order}
-                    onChange={handleChange('order')}
+                    onChange={handleChange("order")}
                     placeholder="0"
                     disabled={submitting}
                   />
                 </div>
 
                 <div className="modal-actions">
-                  <button type="button" className="btn-link" onClick={() => setOpen(false)}>
+                  <button
+                    type="button"
+                    className="btn-link"
+                    onClick={() => setOpen(false)}
+                  >
                     Cancel
                   </button>
-                  <button type="submit" className="btn btn-primary" disabled={submitting}>
-                    {submitting ? 'Saving…' : editingId ? 'Update Service' : 'Create Service'}
+                  <button
+                    type="submit"
+                    className="btn btn-primary"
+                    disabled={submitting}
+                  >
+                    {submitting
+                      ? "Saving…"
+                      : editingId
+                        ? "Update Service"
+                        : "Create Service"}
                   </button>
                 </div>
               </form>

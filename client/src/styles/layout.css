@@ -93,6 +93,13 @@
   box-shadow: 0 4px 12px rgba(0, 171, 240, 0.35);
 }
 
+/* Show when in DOM (component renders it after scroll > 300px) */
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
 .back-to-top:hover {
   background: #0077b6;
   transform: translateY(-2px);

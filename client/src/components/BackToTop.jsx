@@ -22,7 +22,7 @@ export default function BackToTop() {
   return (
     <button
       type="button"
-      className="back-to-top"
+      className={`back-to-top ${visible ? "visible" : ""}`}
       onClick={scrollToTop}
       aria-label="Back to top"
     >

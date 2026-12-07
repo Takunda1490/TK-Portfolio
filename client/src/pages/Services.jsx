@@ -10,43 +10,64 @@ const PLACEHOLDER_SERVICES = [
     id: "svc-web-dev",
     title: "Web Development",
     description:
-      "Custom websites and full-stack web applications built with React, Node.js, and modern tooling. From landing pages to complex dashboards.",
-    icon: "🌐",
+      "Custom websites and full-stack web applications built with React, Node.js, and modern tooling.",
+    icon: "code",
   },
   {
     id: "svc-ui-ux",
     title: "UI/UX Design",
     description:
-      "User-centered interface and experience design. Wireframes, prototypes, and pixel-perfect implementations that feel intuitive.",
-    icon: "🧑‍💻",
+      "User-centered interface and experience design. Wireframes, prototypes, and pixel-perfect implementations.",
+    icon: "design",
   },
   {
     id: "svc-api",
     title: "API Integration",
     description:
-      "Third-party API integration and custom REST API development. Connect your app to payment gateways, social platforms, and more.",
-    icon: "🖥️",
+      "Third-party API integration and custom REST API development. Connect payment gateways, social platforms, and more.",
+    icon: "api",
   },
   {
     id: "svc-mobile",
     title: "Mobile-Responsive Design",
     description:
       "Responsive layouts that look great on every device — from phones to large desktop screens.",
-    icon: "📱",
+    icon: "mobile",
   },
   {
     id: "svc-performance",
     title: "Performance Optimization",
     description:
       "Speed up your existing site with code splitting, lazy loading, image optimization, and caching strategies.",
-    icon: "⚡",
+    icon: "performance",
   },
   {
     id: "svc-deployment",
     title: "Deployment & DevOps",
     description:
-      "CI/CD pipelines, Docker containerization, and cloud deployment on platforms like Render, Cloudflare Pages, and Vercel.",
-    icon: "☁️",
+      "CI/CD pipelines, Docker containerization, and cloud deployment on Render, Cloudflare Pages, and Vercel.",
+    icon: "deployment",
+  },
+    {
+    id: 'svc-poster-flyer',
+    title: 'Poster and Flyer Design',
+    description:
+      'Eye-catching posters and flyers for events, promotions, and print campaigns.',
+    icon: 'poster',
+  },
+  {
+    id: 'svc-audio-producer',
+    title: 'Audio Producer',
+    description:
+      'Audio production, editing, and sound design for podcasts, music, and multimedia.',
+    icon: 'audio',
+  },
+  {
+    id: 'svc-database-management',
+    title: 'Database Management',
+    description:
+      'Database design, optimization, and management for web applications.',
+    icon: 'database',
   },
 ];
 
@@ -87,6 +108,8 @@ useEffect(() => {
   };
 }, []);
 
+  const activeServices = services.length > 0 ? services : PLACEHOLDER_SERVICES;
+
   if (loading) {
     return (
       <section className="page services">
@@ -117,15 +140,11 @@ useEffect(() => {
     );
   }
 
-  const activeServices = services.length > 0 ? services : PLACEHOLDER_SERVICES;
-
   return (
     <section className="page services">
       <div className="container">
         <h2>Services</h2>
-        <p className="services-intro">
-          Here is what I can help you with.
-        </p>
+        <p className="services-intro">Here is what I can help you with.</p>
         <div className="services-grid">
           {activeServices.map((service) => (
             <ServiceCard key={service.id} service={service} />
