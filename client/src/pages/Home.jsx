@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { fetchProfile, fetchSocialLinks } from "../api";
 import { FALLBACK_SOCIAL_LINKS } from "../fallbackSocialLinks";
+import { NavLink } from "react-router-dom";
 import Skeleton from "../components/Skeleton";
 import {
   SkeletonLine,
