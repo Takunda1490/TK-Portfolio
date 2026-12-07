@@ -49,6 +49,8 @@ export default function AdminLayout() {
         message: err.message || 'Logout failed.',
         persistent: true,
       });
+    } finally {
+      navigate('/login', {replace: true})
     }
   };
 
