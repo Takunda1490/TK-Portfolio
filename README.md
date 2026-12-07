@@ -27,3 +27,9 @@ Client: http://localhost:5173 · API: http://localhost:5000
 
 ## Env vars
 See `.env.example`.
+
+## Git commands
+git status
+git add -A
+git commit -m "commit message"
+git push origin main
