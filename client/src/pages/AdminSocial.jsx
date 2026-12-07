@@ -8,6 +8,8 @@ import {
 } from '../api';
 import {
   FaGithub,
+  FaPhone,
+  FaPhoneAlt,
   FaLinkedin,
   FaTwitter,
   FaInstagram,
@@ -30,6 +32,8 @@ const SOCIAL_ICON_MAP = {
   gitlab: FaGitlab,
   email: FaEnvelope,
   website: FaGlobe,
+  whatsapp: FaPhone,
+  call: FaPhoneAlt,
 };
 
 function SocialIcon({ icon }) {
@@ -38,9 +42,7 @@ function SocialIcon({ icon }) {
 }
 
 const ICONS = [
-  'github', 'linkedin', 'twitter', 'instagram', 'facebook', 'youtube',
-  'dribbble', 'behance', 'stack-overflow', 'codepen', 'gitlab', 'email',
-  'website',
+  'github', 'linkedin', 'twitter', 'call', 'whatsapp', 'instagram', 'facebook', 'youtube', 'codepen', 'gitlab', 'email', 'website',
 ];
 
 const INITIAL_FORM = { platform: '', url: '', icon: 'github', order: 0 };

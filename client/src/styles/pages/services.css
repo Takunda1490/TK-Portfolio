@@ -1,4 +1,17 @@
 /* Services page */
+.page-header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.page-header h1 {
+  font-size: var(--text-4xl);
+  font-weight: 700;
+  margin: 0 0 0.75rem 0;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+
 .services-intro {
   font-size: 16px;
   color: var(--muted);

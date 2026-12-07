@@ -31,12 +31,12 @@ export default function Navbar() {
           <span className="bar" />
         </button>
 
-        <nav className={`navbar ${isOpen ? 'open' : ''}`}>
+        <nav className={`navbar ${isOpen ? "open" : ""}`}>
           <ul className="nav-list">
             <li>
               <NavLink
                 to="/"
-                className={({ isActive }) => (isActive ? 'active' : '')}
+                className={({ isActive }) => (isActive ? "active" : "")}
                 onClick={close}
               >
                 Home
@@ -45,7 +45,7 @@ export default function Navbar() {
             <li>
               <NavLink
                 to="/about"
-                className={({ isActive }) => (isActive ? 'active' : '')}
+                className={({ isActive }) => (isActive ? "active" : "")}
                 onClick={close}
               >
                 About
@@ -54,7 +54,7 @@ export default function Navbar() {
             <li>
               <NavLink
                 to="/projects"
-                className={({ isActive }) => (isActive ? 'active' : '')}
+                className={({ isActive }) => (isActive ? "active" : "")}
                 onClick={close}
               >
                 Projects
@@ -62,8 +62,17 @@ export default function Navbar() {
             </li>
             <li>
               <NavLink
+                to="/services"
+                className={({ isActive }) => (isActive ? "active" : "")}
+                onClick={close}
+              >
+                Services
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
                 to="/contact"
-                className={({ isActive }) => (isActive ? 'active' : '')}
+                className={({ isActive }) => (isActive ? "active" : "")}
                 onClick={close}
               >
                 Contact

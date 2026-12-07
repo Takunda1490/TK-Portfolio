@@ -25,13 +25,21 @@ import Contact from "./Contact";
 
 const ICON_MAP = {
   Mail: FaEnvelope,
+  mail: FaEnvelope,
   Phone: FaPhone,
+  phone: FaPhone,
   Call: FaPhoneAlt,
+  call: FaPhoneAlt,
   Whatsapp: FaWhatsapp,
+  whatsapp: FaWhatsapp,
   Instagram: FaInstagram,
+  instagram: FaInstagram,
   Linkedin: FaLinkedin,
+  linkedin: FaLinkedin,
   Facebook: FaFacebook,
+  facebook: FaFacebook,
   Github: FaGithub,
+  github: FaGithub,
 };
 
 const TITLES = [
@@ -44,7 +52,10 @@ const TITLES = [
 ];
 
 function SocialIcon({ iconName }) {
-  const Icon = ICON_MAP[iconName] || FaEnvelope;
+  // Normalize: trim, capitalize first letter
+  const normalized =
+    iconName?.charAt(0).toUpperCase() + iconName?.slice(1).toLowerCase();
+  const Icon = ICON_MAP[normalized] || ICON_MAP[iconName] || FaEnvelope;
   return <Icon size={20} />;
 }
 
@@ -186,6 +197,12 @@ export default function Home() {
             </a>
           ))}
         </div>
+
+        <div>
+          <NavLink to="/services" className="btn btn-outline">
+            View All Services
+          </NavLink>
+        </div>
       </section>
 
       <br className="separation" />
@@ -202,7 +219,7 @@ export default function Home() {
       <div>
         <About />
       </div>
-      <br className="separation"/>
+      <br className="separation" />
 
       <div>
         <Contact />
