@@ -94,7 +94,7 @@
   font-size: 1.25rem;
   font-weight: 600;
   color: var(--text);
-  margin: 0;
+  margin-left: 1rem;
 }
 
 .btn-logout {
@@ -126,7 +126,7 @@
 }
 
 .sidebar-brand {
-  padding: 1.25rem;
+  padding: 1rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -135,6 +135,7 @@
   font-weight: 600;
   color: var(--accent);
   text-decoration: none;
+  margin-left: 2.5rem;
 }
 
 .sidebar-nav ul {

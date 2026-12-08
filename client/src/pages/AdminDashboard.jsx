@@ -44,17 +44,19 @@ export default function AdminDashboard() {
   }
 
   return (
-    <section className="page admin-section">
+    <section className="admin-section">
       <div className="container">
         <div className="dashboard-grid">
           <div className="dashboard-card">
             <h3>Welcome, {user.email}</h3>
+            <br className="separation" />
             <p>
               Role: <strong>{user.role}</strong>
             </p>
           </div>
           <div className="dashboard-card">
             <h3>Manage</h3>
+            <br className="separation" />
             <ul className="manage-list">
               <li>Projects</li>
               <li>Services</li>
