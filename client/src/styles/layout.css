@@ -4,7 +4,7 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding-top: var(--header-height); /* space for footer + back-to-top button */
+  padding-top: 2rem; /* space for footer + back-to-top button */
 }
 
 .shell {

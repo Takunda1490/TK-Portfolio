@@ -87,7 +87,7 @@ export default function Contact() {
   }
 
   return (
-    <section className="page contact">
+    <section className="contact">
       <div className="container contact-wrapper">
         <div className="contact-form-container">
           <h2>Contact Me</h2>

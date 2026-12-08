@@ -152,7 +152,6 @@ export default function Home() {
             >
               {TITLES[titleIndex]}
             </h3>{" "}
-            <p>{profile?.bio}</p>
             <div className="btn-box">
               <a href="#" className="btn btn-primary">
                 Hire Me
