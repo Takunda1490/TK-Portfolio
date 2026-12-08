@@ -1,6 +1,6 @@
 /* Footer */
 .footer {
-  margin-top: auto;
+  margin-top: 3rem;
   padding: 24px 8%;
   background: var(--glass-bg);
   backdrop-filter: blur(16px);

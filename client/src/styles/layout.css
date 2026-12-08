@@ -1,10 +1,9 @@
 /* Page shell */
 .page {
-  min-height: 75dvh;
-  min-height: 75dvh;
+  min-height: 100dvh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding-top: var(--header-height); /* space for footer + back-to-top button */
 }
 
 .shell {
