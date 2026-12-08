@@ -1,12 +1,12 @@
-import { useState, useEffect } from 'react';
-import { useToast } from '../components/ToastContext';
+import { useState, useEffect } from "react";
+import { useToast } from "../components/ToastContext";
 import {
   fetchServices,
   createService,
   updateService,
   deleteService,
   reorderServices,
-} from '../api';
+} from "../api";
 import {
   FaCode,
   FaPencilRuler,
@@ -36,7 +36,7 @@ function ServiceIcon({ icon }) {
   return <Icon size={20} />;
 }
 
-const INITIAL_FORM = { title: '', description: '', icon: '', order: 0 };
+const INITIAL_FORM = { title: "", description: "", icon: "", order: 0 };
 
 export default function AdminServices() {
   const { showToast } = useToast();
@@ -56,13 +56,19 @@ export default function AdminServices() {
         if (!cancelled) setServices(data || []);
       })
       .catch(() => {
-        if (!cancelled) showToast({ type: 'error', message: 'Failed to load services.' });
+        if (!cancelled) {
+          showToast({ type: "error", message: "Failed to load services." });
+          setLoading(false);
+        }
       })
       .finally(() => {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+        }
       });
     return () => {
       cancelled = true;
+      setLoading(false);
     };
   }, [showToast]);
 
@@ -74,9 +80,9 @@ export default function AdminServices() {
   const handleEdit = (service) => {
     setEditingId(service.id);
     setForm({
-      title: service.title || '',
-      description: service.description || '',
-      icon: service.icon || '',
+      title: service.title || "",
+      description: service.description || "",
+      icon: service.icon || "",
       order: service.order || 0,
     });
     setOpen(true);
@@ -103,18 +109,18 @@ export default function AdminServices() {
       };
       if (editingId) {
         await updateService(editingId, payload);
-        showToast({ type: 'success', message: 'Service updated.' });
+        showToast({ type: "success", message: "Service updated." });
       } else {
         await createService(payload);
-        showToast({ type: 'success', message: 'Service created.' });
+        showToast({ type: "success", message: "Service created." });
       }
       setOpen(false);
       resetForm();
       await loadServices();
     } catch (err) {
       showToast({
-        type: 'error',
-        message: err.message || 'Failed to save service.',
+        type: "error",
+        message: err.message || "Failed to save service.",
         persistent: true,
       });
     } finally {
@@ -125,17 +131,19 @@ export default function AdminServices() {
   const loadServices = () =>
     fetchServices()
       .then((data) => setServices(data || []))
-      .catch(() => showToast({ type: 'error', message: 'Failed to reload services.' }));
+      .catch(() =>
+        showToast({ type: "error", message: "Failed to reload services." }),
+      );
 
   const handleDelete = async (id) => {
     try {
       await deleteService(id);
-      showToast({ type: 'success', message: 'Service deleted.' });
+      showToast({ type: "success", message: "Service deleted." });
       await loadServices();
     } catch (err) {
       showToast({
-        type: 'error',
-        message: err.message || 'Failed to delete service.',
+        type: "error",
+        message: err.message || "Failed to delete service.",
         persistent: true,
       });
     } finally {
@@ -145,17 +153,17 @@ export default function AdminServices() {
 
   const onDragStart = (e, index) => {
     setReorderDragging(index);
-    e.dataTransfer.effectAllowed = 'move';
-    e.dataTransfer.setData('text/plain', String(index));
+    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.setData("text/plain", String(index));
   };
 
   const onDragOver = (e) => {
     e.preventDefault();
-    e.dataTransfer.dropEffect = 'move';
+    e.dataTransfer.dropEffect = "move";
   };
 
   const onDrop = async (e, targetIndex) => {
-    const sourceIndex = Number(e.dataTransfer.getData('text/plain'));
+    const sourceIndex = Number(e.dataTransfer.getData("text/plain"));
     if (sourceIndex === targetIndex || sourceIndex < 0 || targetIndex < 0) {
       setReorderDragging(null);
       return;
@@ -167,10 +175,14 @@ export default function AdminServices() {
     setReorderDragging(null);
     try {
       await reorderServices(next.map((s) => s.id));
-      showToast({ type: 'success', message: 'Order saved.' });
+      showToast({ type: "success", message: "Order saved." });
     } catch (err) {
       await loadServices();
-      showToast({ type: 'error', message: 'Failed to save order.', persistent: true });
+      showToast({
+        type: "error",
+        message: "Failed to save order.",
+        persistent: true,
+      });
     }
   };
 
@@ -178,8 +190,17 @@ export default function AdminServices() {
     return (
       <section className="admin-section">
         <div className="container">
-          <h2>Services</h2>
-          <p>Loading…</p>
+          <SkeletonLine width="30%" />
+          <SkeletonLine width="50%" />
+          <div className="skeleton-admin-settings-grid">
+            {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
+              <div key={i} className="skeleton-admin-settings-field">
+                <SkeletonBlock className="skeleton-admin-form-label" />
+                <SkeletonBlock className="skeleton-admin-settings-input" />
+              </div>
+            ))}
+          </div>
+          <SkeletonBlock width="120px" height={40} />
         </div>
       </section>
     );

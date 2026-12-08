@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
-import { useToast } from '../components/ToastContext';
-import { fetchMe } from '../api';
+import { useState, useEffect } from "react";
+import { useToast } from "../components/ToastContext";
+import { fetchMe } from "../api";
 
 export default function AdminDashboard() {
   const { showToast } = useToast();
@@ -14,11 +14,12 @@ export default function AdminDashboard() {
         const me = await fetchMe();
         if (!cancelled) setUser(me);
       } catch {
-        if (!cancelled) showToast({
-          type: 'error',
-          message: 'Session expired. Please log in again.',
-          persistent: true,
-        });
+        if (!cancelled)
+          showToast({
+            type: "error",
+            message: "Session expired. Please log in again.",
+            persistent: true,
+          });
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -31,9 +32,28 @@ export default function AdminDashboard() {
   if (loading) {
     return (
       <section className="admin-section">
-        <div className="container">
-          <h2>Dashboard</h2>
-          <p>Loading…</p>
+        <div className="container skeleton-admin-dashboard">
+          <SkeletonLine width="30%" />
+          <SkeletonLine width="50%" />
+          <div className="skeleton-admin-dashboard-card">
+            <SkeletonLine width="60%" />
+            <SkeletonLine width="40%" />
+            <SkeletonBlock width="100%" height={20} />
+          </div>
+          <div className="skeleton-admin-dashboard-card">
+            <SkeletonLine width="40%" />
+            <ul className="skeleton-admin-list">
+              {[0, 1, 2, 3, 4, 5].map((i) => (
+                <li key={i} className="skeleton-admin-list-item">
+                  <div className="skeleton-admin-list-item-cover" />
+                  <div className="skeleton-admin-list-item-info">
+                    <SkeletonLine width="70%" />
+                    <SkeletonLine width="50%" />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
     );

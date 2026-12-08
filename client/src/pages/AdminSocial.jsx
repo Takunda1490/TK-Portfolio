@@ -57,22 +57,26 @@ export default function AdminSocial() {
   const [submitting, setSubmitting] = useState(false);
   const [deleteId, setDeleteId] = useState(null);
 
-  useEffect(() => {
-    let cancelled = false;
-    fetchSocialLinks()
-      .then((data) => {
-        if (!cancelled) setLinks(data || []);
-      })
-      .catch(() => {
-        if (!cancelled) showToast({ type: 'error', message: 'Failed to load social links.' });
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [showToast]);
+    useEffect(() => {
+      let cancelled = false;
+      fetchSettings()
+        .then((data) => {
+          if (!cancelled) setSettings(data || {});
+        })
+        .catch(() => {
+          if (!cancelled) {
+            showToast({ type: "error", message: "Failed to load settings." });
+            setLoading(false);
+          }
+        })
+        .finally(() => {
+          if (!cancelled) setLoading(false);
+        });
+      return () => {
+        cancelled = true;
+        setLoading(false);
+      };
+    }, [showToast]);
 
   const resetForm = () => {
     setForm({ ...INITIAL_FORM });
@@ -151,16 +155,25 @@ export default function AdminSocial() {
     }
   };
 
-  if (loading) {
-    return (
-      <section className="admin-section">
-        <div className="container">
-          <h2>Social Links</h2>
-          <p>Loading…</p>
-        </div>
-      </section>
-    );
-  }
+    if (loading) {
+      return (
+        <section className="admin-section">
+          <div className="container">
+            <SkeletonLine width="30%" />
+            <SkeletonLine width="50%" />
+            <div className="skeleton-admin-settings-grid">
+              {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
+                <div key={i} className="skeleton-admin-settings-field">
+                  <SkeletonBlock className="skeleton-admin-form-label" />
+                  <SkeletonBlock className="skeleton-admin-settings-input" />
+                </div>
+              ))}
+            </div>
+            <SkeletonBlock width="120px" height={40} />
+          </div>
+        </section>
+      );
+    }
 
   return (
     <section className="admin-section admin-social">

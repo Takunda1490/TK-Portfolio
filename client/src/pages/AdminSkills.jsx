@@ -1,15 +1,10 @@
-import { useState, useEffect } from 'react';
-import { useToast } from '../components/ToastContext';
-import {
-  fetchSkills,
-  createSkill,
-  updateSkill,
-  deleteSkill,
-} from '../api';
+import { useState, useEffect } from "react";
+import { useToast } from "../components/ToastContext";
+import { fetchSkills, createSkill, updateSkill, deleteSkill } from "../api";
 
-const INITIAL_FORM = { name: '', level: 0, category: 'Languages', order: 0 };
+const INITIAL_FORM = { name: "", level: 0, category: "Languages", order: 0 };
 
-const CATEGORIES = ['Languages', 'Frontend', 'Backend', 'Tools', 'Other'];
+const CATEGORIES = ["Languages", "Frontend", "Backend", "Tools", "Other"];
 
 export default function AdminSkills() {
   const { showToast } = useToast();
@@ -28,7 +23,8 @@ export default function AdminSkills() {
         if (!cancelled) setGrouped(data || {});
       })
       .catch(() => {
-        if (!cancelled) showToast({ type: 'error', message: 'Failed to load skills.' });
+        if (!cancelled)
+          showToast({ type: "error", message: "Failed to load skills." });
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -48,9 +44,9 @@ export default function AdminSkills() {
   const handleEdit = (skill) => {
     setEditingId(skill.id);
     setForm({
-      name: skill.name || '',
+      name: skill.name || "",
       level: skill.level || 0,
-      category: skill.category || 'Other',
+      category: skill.category || "Other",
       order: skill.order || 0,
     });
     setOpen(true);
@@ -77,18 +73,18 @@ export default function AdminSkills() {
       };
       if (editingId) {
         await updateSkill(editingId, payload);
-        showToast({ type: 'success', message: 'Skill updated.' });
+        showToast({ type: "success", message: "Skill updated." });
       } else {
         await createSkill(payload);
-        showToast({ type: 'success', message: 'Skill created.' });
+        showToast({ type: "success", message: "Skill created." });
       }
       setOpen(false);
       resetForm();
       await loadSkills();
     } catch (err) {
       showToast({
-        type: 'error',
-        message: err.message || 'Failed to save skill.',
+        type: "error",
+        message: err.message || "Failed to save skill.",
         persistent: true,
       });
     } finally {
@@ -99,17 +95,19 @@ export default function AdminSkills() {
   const loadSkills = () =>
     fetchSkills()
       .then((data) => setGrouped(data || {}))
-      .catch(() => showToast({ type: 'error', message: 'Failed to reload skills.' }));
+      .catch(() =>
+        showToast({ type: "error", message: "Failed to reload skills." }),
+      );
 
   const handleDelete = async (id) => {
     try {
       await deleteSkill(id);
-      showToast({ type: 'success', message: 'Skill deleted.' });
+      showToast({ type: "success", message: "Skill deleted." });
       await loadSkills();
     } catch (err) {
       showToast({
-        type: 'error',
-        message: err.message || 'Failed to delete skill.',
+        type: "error",
+        message: err.message || "Failed to delete skill.",
         persistent: true,
       });
     } finally {
@@ -121,8 +119,36 @@ export default function AdminSkills() {
     return (
       <section className="admin-section">
         <div className="container">
-          <h2>Skills</h2>
-          <p>Loading…</p>
+          <div className="admin-page-header">
+            <SkeletonLine width="30%" />
+            <SkeletonBlock width="120px" height={40} />
+          </div>
+          <p className="projects-intro">
+            <SkeletonLine width="60%" />
+          </p>
+          <div className="skills-groups">
+            {["Languages", "Frontend", "Backend"].map((cat) => (
+              <div key={cat} className="skill-group">
+                <h3 className="skill-group-title">
+                  <SkeletonLine width="40%" />
+                </h3>
+                <div className="skill-list">
+                  {[0, 1, 2].map((i) => (
+                    <div key={i} className="skill-list-item">
+                      <div className="skill-list-info">
+                        <SkeletonLine width="60%" />
+                        <SkeletonLine width="40%" />
+                      </div>
+                      <div className="skill-list-actions">
+                        <SkeletonBlock width="50px" height={28} />
+                        <SkeletonBlock width="55px" height={28} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     );
@@ -148,13 +174,12 @@ export default function AdminSkills() {
               <h3 className="skill-group-title">{category}</h3>
               <div className="skill-list">
                 {(items || []).map((skill) => (
-                  <div
-                    key={skill.id}
-                    className="skill-list-item"
-                  >
+                  <div key={skill.id} className="skill-list-item">
                     <div className="skill-list-info">
                       <span className="skill-list-name">{skill.name}</span>
-                      <span className="skill-list-level">Level {skill.level}</span>
+                      <span className="skill-list-level">
+                        Level {skill.level}
+                      </span>
                     </div>
                     <div className="skill-list-actions">
                       <button
@@ -178,7 +203,9 @@ export default function AdminSkills() {
                   </div>
                 ))}
                 {(items || []).length === 0 && (
-                  <p style={{ fontSize: 13, opacity: 0.7 }}>No skills in this category.</p>
+                  <p style={{ fontSize: 13, opacity: 0.7 }}>
+                    No skills in this category.
+                  </p>
                 )}
               </div>
             </div>
@@ -196,10 +223,18 @@ export default function AdminSkills() {
               <h3>Delete skill?</h3>
               <p>This cannot be undone.</p>
               <div className="modal-actions">
-                <button type="button" className="btn-link" onClick={() => setDeleteId(null)}>
+                <button
+                  type="button"
+                  className="btn-link"
+                  onClick={() => setDeleteId(null)}
+                >
                   Cancel
                 </button>
-                <button type="button" className="btn btn-submit btn-delete" onClick={() => handleDelete(deleteId)}>
+                <button
+                  type="button"
+                  className="btn btn-submit btn-delete"
+                  onClick={() => handleDelete(deleteId)}
+                >
                   Delete
                 </button>
               </div>
@@ -210,15 +245,17 @@ export default function AdminSkills() {
         {open && (
           <div className="modal-overlay" onClick={() => setOpen(false)}>
             <div className="modal" onClick={(e) => e.stopPropagation()}>
-              <h2>{editingId ? 'Edit Skill' : 'Add Skill'}</h2>
+              <h2>{editingId ? "Edit Skill" : "Add Skill"}</h2>
               <form onSubmit={handleSubmit} noValidate>
                 <div className="form-group">
-                  <label htmlFor="name">Name <span className="required">*</span></label>
+                  <label htmlFor="name">
+                    Name <span className="required">*</span>
+                  </label>
                   <input
                     id="name"
                     type="text"
                     value={form.name}
-                    onChange={handleChange('name')}
+                    onChange={handleChange("name")}
                     placeholder="e.g. JavaScript"
                     required
                     disabled={submitting}
@@ -230,7 +267,7 @@ export default function AdminSkills() {
                   <select
                     id="category"
                     value={form.category}
-                    onChange={handleChange('category')}
+                    onChange={handleChange("category")}
                     disabled={submitting}
                   >
                     {CATEGORIES.map((c) => (
@@ -249,7 +286,7 @@ export default function AdminSkills() {
                     min="0"
                     max="100"
                     value={form.level}
-                    onChange={handleChange('level')}
+                    onChange={handleChange("level")}
                     placeholder="80"
                     disabled={submitting}
                   />
@@ -261,18 +298,30 @@ export default function AdminSkills() {
                     id="order"
                     type="number"
                     value={form.order}
-                    onChange={handleChange('order')}
+                    onChange={handleChange("order")}
                     placeholder="0"
                     disabled={submitting}
                   />
                 </div>
 
                 <div className="modal-actions">
-                  <button type="button" className="btn-link" onClick={() => setOpen(false)}>
+                  <button
+                    type="button"
+                    className="btn-link"
+                    onClick={() => setOpen(false)}
+                  >
                     Cancel
                   </button>
-                  <button type="submit" className="btn btn-primary" disabled={submitting}>
-                    {submitting ? 'Saving…' : editingId ? 'Update Skill' : 'Create Skill'}
+                  <button
+                    type="submit"
+                    className="btn btn-primary"
+                    disabled={submitting}
+                  >
+                    {submitting
+                      ? "Saving…"
+                      : editingId
+                        ? "Update Skill"
+                        : "Create Skill"}
                   </button>
                 </div>
               </form>

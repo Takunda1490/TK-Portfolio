@@ -1,17 +1,13 @@
-import { useState, useEffect } from 'react';
-import { useToast } from '../components/ToastContext';
-import {
-  fetchProfile,
-  updateProfile,
-  uploadToImageKit,
-} from '../api';
+import { useState, useEffect } from "react";
+import { useToast } from "../components/ToastContext";
+import { fetchProfile, updateProfile, uploadToImageKit } from "../api";
 
 const INITIAL = {
-  name: '',
-  title: '',
-  bio: '',
-  avatar_url: '',
-  resume_url: '',
+  name: "",
+  title: "",
+  bio: "",
+  avatar_url: "",
+  resume_url: "",
 };
 
 export default function AdminProfile() {
@@ -22,6 +18,7 @@ export default function AdminProfile() {
   const [avatarPreview, setAvatarPreview] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [errors, setErrors] = useState({});
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
@@ -29,46 +26,53 @@ export default function AdminProfile() {
       .then((profile) => {
         if (!cancelled && profile) {
           setForm({
-            name: profile.name || '',
-            title: profile.title || '',
-            bio: profile.bio || '',
-            avatar_url: profile.avatar_url || '',
-            resume_url: profile.resume_url || '',
+            name: profile.name || "",
+            title: profile.title || "",
+            bio: profile.bio || "",
+            avatar_url: profile.avatar_url || "",
+            resume_url: profile.resume_url || "",
           });
           if (profile.avatar_url) setAvatarPreview(profile.avatar_url);
         }
       })
       .catch(() => {
-        if (!cancelled) showToast({ type: 'error', message: 'Failed to load profile.' });
+        if (!cancelled){
+          showToast({ type: "error", message: "Failed to load profile." });
+        setLoading(false);
+        }
       });
     return () => {
       cancelled = true;
+      setLoading(false);
     };
   }, [showToast]);
 
   const handleChange = (key) => (e) => {
     setForm((prev) => ({ ...prev, [key]: e.target.value }));
-    if (errors[key]) setErrors((prev) => ({ ...prev, [key]: '' }));
+    if (errors[key]) setErrors((prev) => ({ ...prev, [key]: "" }));
   };
 
   const handleFile = (kind) => (e) => {
     const file = e.target.files[0];
     if (!file) return;
-    if (kind === 'avatar') {
+    if (kind === "avatar") {
       setAvatarFile(file);
       setAvatarPreview(URL.createObjectURL(file));
     } else {
       setResumeFile(file);
     }
-    if (errors[kind === 'avatar' ? 'avatar_url' : 'resume_url']) {
-      setErrors((prev) => ({ ...prev, [kind === 'avatar' ? 'avatar_url' : 'resume_url']: '' }));
+    if (errors[kind === "avatar" ? "avatar_url" : "resume_url"]) {
+      setErrors((prev) => ({
+        ...prev,
+        [kind === "avatar" ? "avatar_url" : "resume_url"]: "",
+      }));
     }
   };
 
   const validate = () => {
     const next = {};
-    if (!form.name.trim()) next.name = 'Name is required.';
-    if (!form.title.trim()) next.title = 'Title is required.';
+    if (!form.name.trim()) next.name = "Name is required.";
+    if (!form.title.trim()) next.title = "Title is required.";
     setErrors(next);
     return Object.keys(next).length === 0;
   };
@@ -105,17 +109,52 @@ export default function AdminProfile() {
       if (updated.avatar_url) setAvatarPreview(updated.avatar_url);
       setAvatarFile(null);
       setResumeFile(null);
-      showToast({ type: 'success', message: 'Profile saved.' });
+      showToast({ type: "success", message: "Profile saved." });
     } catch (err) {
       showToast({
-        type: 'error',
-        message: err.message || 'Failed to save profile.',
+        type: "error",
+        message: err.message || "Failed to save profile.",
         persistent: true,
       });
     } finally {
       setSubmitting(false);
     }
   };
+
+  if (loading) {
+    return (
+      <section className="admin-section">
+        <div className="container skeleton-admin-form">
+          <SkeletonLine width="30%" />
+          <SkeletonLine width="50%" />
+          <div className="skeleton-admin-form-group">
+            <SkeletonBlock className="skeleton-admin-form-label" />
+            <SkeletonBlock className="skeleton-admin-form-input" />
+          </div>
+          <div className="skeleton-admin-form-group">
+            <SkeletonBlock className="skeleton-admin-form-label" />
+            <SkeletonBlock className="skeleton-admin-form-input" />
+          </div>
+          <div className="skeleton-admin-form-group">
+            <SkeletonBlock className="skeleton-admin-form-label" />
+            <SkeletonBlock className="skeleton-admin-form-textarea" />
+          </div>
+          <div className="skeleton-admin-form-group upload-field">
+            <SkeletonBlock className="skeleton-admin-form-input" />
+            <SkeletonBlock
+              width="120px"
+              height={120}
+              style={{ borderRadius: "50%", marginTop: 8 }}
+            />
+          </div>
+          <div className="skeleton-admin-form-group upload-field">
+            <SkeletonBlock className="skeleton-admin-form-input" />
+          </div>
+          <SkeletonBlock width="120px" height={40} />
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="admin-section">
@@ -129,13 +168,17 @@ export default function AdminProfile() {
               id="name"
               type="text"
               value={form.name}
-              onChange={handleChange('name')}
+              onChange={handleChange("name")}
               placeholder="e.g. TK"
               aria-invalid={!!errors.name}
-              aria-describedby={errors.name ? 'name-error' : undefined}
+              aria-describedby={errors.name ? "name-error" : undefined}
               disabled={submitting}
             />
-            {errors.name && <span id="name-error" className="field-error">{errors.name}</span>}
+            {errors.name && (
+              <span id="name-error" className="field-error">
+                {errors.name}
+              </span>
+            )}
           </div>
 
           <div className="form-group">
@@ -144,13 +187,17 @@ export default function AdminProfile() {
               id="title"
               type="text"
               value={form.title}
-              onChange={handleChange('title')}
+              onChange={handleChange("title")}
               placeholder="e.g. Web Developer"
               aria-invalid={!!errors.title}
-              aria-describedby={errors.title ? 'title-error' : undefined}
+              aria-describedby={errors.title ? "title-error" : undefined}
               disabled={submitting}
             />
-            {errors.title && <span id="title-error" className="field-error">{errors.title}</span>}
+            {errors.title && (
+              <span id="title-error" className="field-error">
+                {errors.title}
+              </span>
+            )}
           </div>
 
           <div className="form-group">
@@ -159,7 +206,7 @@ export default function AdminProfile() {
               id="bio"
               rows={4}
               value={form.bio}
-              onChange={handleChange('bio')}
+              onChange={handleChange("bio")}
               placeholder="A short bio about you."
               disabled={submitting}
             />
@@ -172,7 +219,7 @@ export default function AdminProfile() {
                 id="avatar"
                 type="file"
                 accept="image/*"
-                onChange={handleFile('avatar')}
+                onChange={handleFile("avatar")}
                 disabled={submitting}
               />
               {avatarPreview && (
@@ -184,10 +231,10 @@ export default function AdminProfile() {
             <input
               type="text"
               value={form.avatar_url}
-              onChange={handleChange('avatar_url')}
+              onChange={handleChange("avatar_url")}
               placeholder="ImageKit URL for avatar"
               disabled={submitting}
-              style={{ marginTop: 8, width: '100%' }}
+              style={{ marginTop: 8, width: "100%" }}
             />
           </div>
 
@@ -198,23 +245,29 @@ export default function AdminProfile() {
                 id="resume"
                 type="file"
                 accept="application/pdf,application/msword,.pdf,.doc,.docx"
-                onChange={handleFile('resume')}
+                onChange={handleFile("resume")}
                 disabled={submitting}
               />
-              {resumeFile && <span className="file-name">{resumeFile.name}</span>}
+              {resumeFile && (
+                <span className="file-name">{resumeFile.name}</span>
+              )}
             </div>
             <input
               type="text"
               value={form.resume_url}
-              onChange={handleChange('resume_url')}
+              onChange={handleChange("resume_url")}
               placeholder="ImageKit URL for resume"
               disabled={submitting}
-              style={{ marginTop: 8, width: '100%' }}
+              style={{ marginTop: 8, width: "100%" }}
             />
           </div>
 
-          <button type="submit" className="btn btn-primary" disabled={submitting}>
-            {submitting ? 'Saving…' : 'Save Profile'}
+          <button
+            type="submit"
+            className="btn btn-primary"
+            disabled={submitting}
+          >
+            {submitting ? "Saving…" : "Save Profile"}
           </button>
         </form>
       </div>
