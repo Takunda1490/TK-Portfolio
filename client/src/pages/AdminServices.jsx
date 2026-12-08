@@ -176,7 +176,7 @@ export default function AdminServices() {
 
   if (loading) {
     return (
-      <section className="page admin-section">
+      <section className="admin-section">
         <div className="container">
           <h2>Services</h2>
           <p>Loading…</p>
@@ -186,7 +186,7 @@ export default function AdminServices() {
   }
 
   return (
-    <section className="page admin-section admin-services">
+    <section className="admin-section admin-services">
       <div className="container">
         <div className="admin-page-header">
           <h2>Services</h2>

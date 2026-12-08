@@ -119,7 +119,7 @@ export default function AdminSkills() {
 
   if (loading) {
     return (
-      <section className="page admin-section">
+      <section className="admin-section">
         <div className="container">
           <h2>Skills</h2>
           <p>Loading…</p>
@@ -129,7 +129,7 @@ export default function AdminSkills() {
   }
 
   return (
-    <section className="page admin-section admin-skills">
+    <section className="admin-section admin-skills">
       <div className="container">
         <div className="admin-page-header">
           <h2>Skills</h2>

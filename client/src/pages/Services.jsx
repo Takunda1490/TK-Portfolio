@@ -141,7 +141,7 @@ useEffect(() => {
   }
 
   return (
-    <section className="page services">
+    <section className="services">
       <div className="container">
         <h2>Services</h2>
         <p className="services-intro">Here is what I can help you with.</p>

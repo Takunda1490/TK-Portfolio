@@ -122,7 +122,7 @@ export default function About() {
   const categories = Object.entries(activeSkills || {});
 
   return (
-    <section className="page about">
+    <section className="about">
       <div className="container">
         <h2>About Me</h2>
         <p>{activeProfile.bio}</p>

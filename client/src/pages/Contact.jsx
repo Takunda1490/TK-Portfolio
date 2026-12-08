@@ -62,7 +62,7 @@ export default function Contact() {
 
   if (submitted) {
     return (
-      <section className="page contact">
+      <section className="contact">
         <div className="container contact-wrapper">
           <div className="contact-success">
             <h2>Message sent!</h2>

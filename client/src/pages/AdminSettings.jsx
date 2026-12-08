@@ -63,7 +63,7 @@ export default function AdminSettings() {
   };
 
   return (
-    <section className="page admin-section">
+    <section className="admin-section">
       <div className="container">
         <h2>Settings</h2>
         <p>Configure site metadata, theme colors, and display SMTP info.</p>

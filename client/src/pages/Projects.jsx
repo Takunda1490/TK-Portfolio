@@ -134,7 +134,7 @@ export default function Projects() {
     : null;
 
   return (
-    <section className="page projects">
+    <section className="projects">
       <div className="container">
         <h2>Projects</h2>
         <p className="projects-intro">

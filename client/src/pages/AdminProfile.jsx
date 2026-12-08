@@ -118,7 +118,7 @@ export default function AdminProfile() {
   };
 
   return (
-    <section className="page admin-section">
+    <section className="admin-section">
       <div className="container">
         <h2>Profile</h2>
         <p>Edit your public profile details.</p>

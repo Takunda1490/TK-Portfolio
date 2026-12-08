@@ -197,7 +197,7 @@ export default function AdminProjects() {
 
   if (loading) {
     return (
-      <section className="page admin-section">
+      <section className="admin-section">
         <div className="container">
           <h2>Projects</h2>
           <p>Loading…</p>
@@ -207,7 +207,7 @@ export default function AdminProjects() {
   }
 
   return (
-    <section className="page admin-section admin-projects">
+    <section className="admin-section admin-projects">
       <div className="container">
         <div className="admin-page-header">
           <h2>Projects</h2>

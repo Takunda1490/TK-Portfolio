@@ -153,7 +153,7 @@ export default function AdminSocial() {
 
   if (loading) {
     return (
-      <section className="page admin-section">
+      <section className="admin-section">
         <div className="container">
           <h2>Social Links</h2>
           <p>Loading…</p>
@@ -163,7 +163,7 @@ export default function AdminSocial() {
   }
 
   return (
-    <section className="page admin-section admin-social">
+    <section className="admin-section admin-social">
       <div className="container">
         <div className="admin-page-header">
           <h2>Social Links</h2>

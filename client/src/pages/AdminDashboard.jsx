@@ -30,7 +30,7 @@ export default function AdminDashboard() {
 
   if (loading) {
     return (
-      <section className="page admin-section">
+      <section className="admin-section">
         <div className="container">
           <h2>Dashboard</h2>
           <p>Loading…</p>

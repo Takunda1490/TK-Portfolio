@@ -66,14 +66,14 @@ export default function AdminMessages() {
 
   if (loading) {
     return (
-      <section className="page admin-section">
+      <section className="admin-section">
         <div className="container"><h2>Messages</h2><p>Loading…</p></div>
       </section>
     );
   }
 
   return (
-    <section className="page admin-section admin-messages">
+    <section className="admin-section admin-messages">
       <div className="container">
         <div className="admin-page-header">
           <h2>Messages</h2>
