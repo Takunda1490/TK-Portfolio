@@ -1,46 +1,43 @@
-import { useState, useEffect } from 'react';
-import { fetchProfile, fetchSkills } from '../api';
-import Skeleton from '../components/Skeleton';
-import {
-  SkeletonLine,
-  SkeletonBlock,
-} from '../components/Skeleton';
-import SkillItem from '../components/SkillItem';
-import ErrorState from '../components/ErrorState';
+import { useState, useEffect } from "react";
+import { fetchProfile, fetchSkills } from "../api";
+import Skeleton from "../components/Skeleton";
+import { SkeletonLine, SkeletonBlock } from "../components/Skeleton";
+import SkillItem from "../components/SkillItem";
+import ErrorState from "../components/ErrorState";
 
 /* ---------- Placeholder content (shown when API is unavailable) ---------- */
 const PLACEHOLDER_PROFILE = {
-  name: 'Takunda Garah',
-  title: 'Full-Stack Web Developer',
+  name: "Takunda Garah",
+  title: "Full-Stack Web Developer",
   bio: `Hi, I'm Takunda Garah — a passionate full-stack web developer based in Zimbabwe. I love building clean, accessible, and performant web applications with React, Node.js, and modern frontend tooling. When I'm not coding, you can find me exploring new frameworks or technologies.`,
   resume_url: null,
-  avatar_url: '/images/profile2-centre.jpg',
+  avatar_url: "/images/profile2-centre.jpg",
 };
 
 const PLACEHOLDER_SKILLS = {
   Frontend: [
-    { id: 'frontend-1', name: 'React', level: 90 },
-    { id: 'frontend-2', name: 'Tailwind CSS', level: 80 },
-    { id: 'frontend-3', name: 'HTML5 / CSS3', level: 85 },
-    { id: 'frontend-4', name: 'JavaScript (ES6+)', level: 88 },
-    { id: 'frontend-5', name: 'Bootstrap CSS', level: 82 },
+    { id: "frontend-1", name: "React", level: 90 },
+    { id: "frontend-2", name: "Tailwind CSS", level: 80 },
+    { id: "frontend-3", name: "HTML5 / CSS3", level: 85 },
+    { id: "frontend-4", name: "JavaScript (ES6+)", level: 88 },
+    { id: "frontend-5", name: "Bootstrap CSS", level: 82 },
   ],
   Backend: [
-    { id: 'backend-1', name: 'Node.js', level: 80 },
-    { id: 'backend-2', name: 'Express', level: 75 },
-    { id: 'backend-3', name: 'PostgreSQL', level: 70 },
-    { id: 'backend-4', name: 'REST APIs', level: 80 },
-    { id: 'backend-5', name: 'C#', level: 75 },
-    { id: 'backend-6', name: 'ASP.NET', level: 70 },
-    { id: 'backend-7', name: 'PHP', level: 70 },
-    { id: 'backend-8', name: 'Laravel', level: 65 },
-    { id: 'backend-9', name: 'MySQL', level: 75 },
-    { id: 'backend-10', name: 'Python', level: 70 },
-    { id: 'backend-11', name: 'MongoDB', level: 70 },
+    { id: "backend-1", name: "Node.js", level: 80 },
+    { id: "backend-2", name: "Express", level: 75 },
+    { id: "backend-3", name: "PostgreSQL", level: 70 },
+    { id: "backend-4", name: "REST APIs", level: 80 },
+    { id: "backend-5", name: "C#", level: 75 },
+    { id: "backend-6", name: "ASP.NET", level: 70 },
+    { id: "backend-7", name: "PHP", level: 70 },
+    { id: "backend-8", name: "Laravel", level: 65 },
+    { id: "backend-9", name: "MySQL", level: 75 },
+    { id: "backend-10", name: "Python", level: 70 },
+    { id: "backend-11", name: "MongoDB", level: 70 },
   ],
   Tools: [
-    { id: 'tools-1', name: 'Git', level: 85 },
-    { id: 'tools-2', name: 'Vite', level: 80 },
+    { id: "tools-1", name: "Git", level: 85 },
+    { id: "tools-2", name: "Vite", level: 80 },
   ],
 };
 
@@ -90,16 +87,14 @@ export default function About() {
           <SkeletonLine width="60%" />
           <SkeletonBlock width="100%" height={120} />
           <div className="skills-loading">
-            {Object.entries({ Frontend: [], Backend: [], Database: [], Tools: [] }).map(
-              ([cat]) => (
-                <div key={cat} className="skill-category-loading">
-                  <SkeletonLine width="40%" />
-                  {[0, 1, 2].map((i) => (
-                    <SkeletonBlock key={i} width="60%" height={8} />
-                  ))}
-                </div>
-              )
-            )}
+            {["Frontend", "Backend", "Tools"].map((cat) => (
+              <div key={cat} className="skill-category-loading">
+                <SkeletonLine width="40%" />
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <SkeletonBlock key={i} width="60%" height={8} />
+                ))}
+              </div>
+            ))}
           </div>
           <SkeletonBlock width="200px" height={40} />
         </div>
@@ -161,4 +156,3 @@ export default function About() {
     </section>
   );
 }
-

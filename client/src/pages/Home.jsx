@@ -113,25 +113,28 @@ export default function Home() {
   if (loading) {
     return (
       <section className="home home-loading">
-        <div className="home-content">
-          <SkeletonCircle size={56} />
-          <SkeletonLine width="40%" />
-          <SkeletonLine width="70%" />
-          <SkeletonBlock width="100%" height={60} />
-          <div className="btn-box">
-            <SkeletonBlock width="120px" height={40} />
-            <SkeletonBlock width="120px" height={40} />
+        <div className="skeleton-home-row">
+          <div className="skeleton-home-content">
+            <SkeletonCircle size={56} />
+            <SkeletonLine width="40%" />
+            <SkeletonLine width="70%" />
+            <SkeletonBlock width="100%" height={60} />
+            <div className="btn-box">
+              <SkeletonBlock width="120px" height={40} />
+              <SkeletonBlock width="120px" height={40} />
+              <SkeletonBlock width="160px" height={40} />
+            </div>
+          </div>
+
+          <div className="skeleton-home-img">
+            <div className="skeleton-home-img-dots" />
           </div>
         </div>
-        <div className="home-sci">
-          {[0, 1, 2].map((i) => (
+
+        <div className="skeleton-home-sci">
+          {[0, 1, 2, 3].map((i) => (
             <SkeletonBlock key={i} width="40px" height="40px" />
           ))}
-        </div>
-        <div className="home-imgHover">
-          <div className="img-item">
-            <SkeletonCircle size={300} />
-          </div>
         </div>
       </section>
     );

@@ -85,36 +85,44 @@ export default function Projects() {
     );
   }, [projects, activeFilter]);
 
-  if (loading) {
-    return (
-      <section className="page projects">
-        <div className="container">
-          <h2>Projects</h2>
-          <div className="projects-grid projects-grid-loading">
-            {[0, 1, 2, 3, 4, 5].map((i) => (
-              <div key={i} className="project-card project-card-skeleton">
-                <div className="project-card-image">
-                  <SkeletonBlock width="100%" height={240} />
-                </div>
-                <div className="project-card-content">
-                  <SkeletonBlock width="60%" height={20} />
-                  <div className="tech-stack-skeleton">
-                    {[0, 1, 2].map((j) => (
-                      <SkeletonBlock key={j} width="40%" height={16} />
-                    ))}
+    if (loading) {
+      return (
+        <section className="page projects">
+          <div className="container">
+            <h2>Projects</h2>
+            <p className="projects-intro">
+              A selection of my work. Use the filters to narrow by tech stack.
+            </p>
+            <div className="skeleton-project-filters">
+              {[0, 1, 2, 3].map((i) => (
+                <SkeletonBlock key={i} className="skeleton-filter-chip" />
+              ))}
+            </div>
+            <div className="projects-grid projects-grid-loading">
+              {[0, 1, 2, 3, 4, 5].map((i) => (
+                <div key={i} className="project-card project-card-skeleton">
+                  <div className="project-card-image">
+                    <SkeletonBlock width="100%" height={240} />
                   </div>
-                  <div className="project-card-links-loading">
-                    <SkeletonBlock width="50px" height={28} />
-                    <SkeletonBlock width="55px" height={28} />
+                  <div className="project-card-content">
+                    <SkeletonBlock width="60%" height={20} />
+                    <div className="tech-stack-skeleton">
+                      {[0, 1, 2].map((j) => (
+                        <SkeletonBlock key={j} width="40%" height={16} />
+                      ))}
+                    </div>
+                    <div className="project-card-links-loading">
+                      <SkeletonBlock width="50px" height={28} />
+                      <SkeletonBlock width="55px" height={28} />
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
-    );
-  }
+        </section>
+      );
+    }
 
   if (error && !usePlaceholder) {
     return (

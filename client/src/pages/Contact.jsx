@@ -15,6 +15,7 @@ export default function Contact() {
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const validate = () => {
     const next = {};
@@ -59,6 +60,28 @@ export default function Contact() {
       setSubmitting(false);
     }
   };
+
+if (loading) {
+  return (
+    <section className="contact">
+      <div className="container contact-wrapper skeleton-contact-form">
+        <SkeletonLine width="30%" />
+        <SkeletonLine width="60%" />
+        <div className="form-group-skeleton">
+          <SkeletonBlock width="100%" height={48} />
+          <SkeletonBlock width="100%" height={48} />
+          <SkeletonBlock width="100%" height={48} />
+          <SkeletonBlock width="100%" height={120} />
+          <SkeletonBlock width="120px" height={48} />
+        </div>
+        <aside className="skeleton-contact-info">
+          <SkeletonLine width="40%" />
+          <SkeletonBlock width="100%" height={60} />
+        </aside>
+      </div>
+    </section>
+  );
+}
 
   if (submitted) {
     return (

@@ -110,24 +110,27 @@ useEffect(() => {
 
   const activeServices = services.length > 0 ? services : PLACEHOLDER_SERVICES;
 
-  if (loading) {
-    return (
-      <section className="page services">
-        <div className="container">
-          <h2>Services</h2>
-          <div className="services-grid services-grid-loading">
-            {[0, 1, 2].map((i) => (
-              <div key={i} className="service-card service-card-skeleton">
-                <SkeletonBlock width="48px" height="48px" />
-                <SkeletonBlock width="60%" height={20} />
-                <SkeletonBlock width="100%" height={96} />
-              </div>
-            ))}
+    if (loading) {
+      return (
+        <section className="page services">
+          <div className="container">
+            <div className="page-header">
+              <SkeletonLine width="30%" />
+              <SkeletonLine width="60%" />
+            </div>
+            <div className="services-grid services-grid-loading">
+              {[0, 1, 2].map((i) => (
+                <div key={i} className="service-card service-card-skeleton">
+                  <SkeletonBlock width="48px" height="48px" />
+                  <SkeletonBlock width="60%" height={20} />
+                  <SkeletonBlock width="100%" height={96} />
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
-    );
-  }
+        </section>
+      );
+    }
 
   if (error) {
     return (
