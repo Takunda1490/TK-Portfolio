@@ -41,12 +41,14 @@ export function imageKitUrl(url, transforms) {
   if (!url) return url;
   try {
     const u = new URL(url);
-    if (u.hostname.endsWith('imagekit.io') || u.hostname.includes('imagekit')) {
-      const pathname = u.pathname.replace(/^\/+/, '');
-      return `${u.origin}/tr:${transforms}/${pathname}`;
+    if (u.hostname.endsWith("imagekit.io") || u.hostname.includes("imagekit")) {
+      const pathParts = u.pathname.split("/").filter(Boolean);
+      const endpoint = pathParts[0]; // "dzx2x6hek"
+      const imagePath = pathParts.slice(1).join("/"); // "ggaccommsite_tQDMSbY6Np.png"
+      return `${u.origin}/${endpoint}/tr:${transforms}/${imagePath}`;
     }
   } catch {
-    // not a valid URL; return as-is
+    return url;
   }
   return url;
 }
