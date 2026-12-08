@@ -9,6 +9,7 @@
   gap: 2rem;
   padding: 1rem;
   text-align: center;
+  padding-top: var(--header-height);
 }
 
 .home-row {
@@ -564,8 +565,8 @@
 
 @media (max-width: 480px) {
   .home {
-    min-height: 70vh;
-    min-height: 70dvh;
+    min-height: 100vh;
+    min-height: 100dvh;
     padding: 1rem;
   }
 

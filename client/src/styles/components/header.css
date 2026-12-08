@@ -15,7 +15,6 @@
   align-items: center;
   z-index: 100;
   animation: header-glow 6s ease-in-out infinite alternate;
-  margin-bottom: 4rem;
 }
 
 .header::before,
