@@ -62,6 +62,11 @@ app.use((err, _req, res, _next) => {
   res.status(err.status || 500).json({ error: err.message || 'Server error' });
 });
 
-testConnection().then(() => {
-  app.listen(PORT, () => console.log(`API running on :${PORT}`));
-});
+testConnection()
+  .then(() => {
+    app.listen(PORT, () => console.log(`API running on :${PORT}`));
+  })
+  .catch((err) => {
+    console.error('Database connection failed:', err.message);
+    process.exit(1);
+  });

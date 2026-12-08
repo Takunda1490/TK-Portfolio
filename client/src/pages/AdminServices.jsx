@@ -7,6 +7,7 @@ import {
   deleteService,
   reorderServices,
 } from "../api";
+import { SkeletonLine, SkeletonBlock } from "../components/Skeleton";
 import {
   FaCode,
   FaPencilRuler,

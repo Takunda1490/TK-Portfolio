@@ -6,6 +6,7 @@ import {
   updateSocialLink,
   deleteSocialLink,
 } from '../api';
+import { SkeletonLine, SkeletonBlock } from '../components/Skeleton';
 import {
   FaGithub,
   FaPhone,
@@ -59,13 +60,13 @@ export default function AdminSocial() {
 
     useEffect(() => {
       let cancelled = false;
-      fetchSettings()
+      fetchSocialLinks()
         .then((data) => {
-          if (!cancelled) setSettings(data || {});
+          if (!cancelled) setLinks(data || []);
         })
         .catch(() => {
           if (!cancelled) {
-            showToast({ type: "error", message: "Failed to load settings." });
+            showToast({ type: "error", message: "Failed to load social links." });
             setLoading(false);
           }
         })

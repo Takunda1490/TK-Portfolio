@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useToast } from "../components/ToastContext";
 import { fetchMe } from "../api";
+import { SkeletonLine, SkeletonBlock } from "../components/Skeleton";
 
 export default function AdminDashboard() {
   const { showToast } = useToast();

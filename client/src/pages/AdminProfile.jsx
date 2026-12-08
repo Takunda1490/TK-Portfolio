@@ -40,6 +40,9 @@ export default function AdminProfile() {
           showToast({ type: "error", message: "Failed to load profile." });
         setLoading(false);
         }
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
       });
     return () => {
       cancelled = true;

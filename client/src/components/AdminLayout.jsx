@@ -50,7 +50,7 @@ export default function AdminLayout() {
         persistent: true,
       });
     } finally {
-      navigate('/login', {replace: true})
+      navigate('/login', { replace: true });
     }
   };
 
