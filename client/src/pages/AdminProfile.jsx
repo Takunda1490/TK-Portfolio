@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useToast } from "../components/ToastContext";
 import { fetchProfile, updateProfile, uploadToImageKit } from "../api";
+import { SkeletonLine, SkeletonBlock } from "../components/Skeleton";
 
 const INITIAL = {
   name: "",

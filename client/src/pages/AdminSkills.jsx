@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useToast } from "../components/ToastContext";
 import { fetchSkills, createSkill, updateSkill, deleteSkill } from "../api";
+import { SkeletonLine, SkeletonBlock } from "../components/Skeleton";
 
 const INITIAL_FORM = { name: "", level: 0, category: "Languages", order: 0 };
 

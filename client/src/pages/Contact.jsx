@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useToast } from '../components/ToastContext';
 import { submitContact } from '../api';
+import { SkeletonLine, SkeletonBlock } from '../components/Skeleton';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

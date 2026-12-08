@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { fetchServices } from '../api';
-import Skeleton from '../components/Skeleton';
-import { SkeletonBlock } from '../components/Skeleton';
+import { SkeletonBlock, SkeletonLine } from '../components/Skeleton';
 import ServiceCard from '../components/ServiceCard';
 import ErrorState from '../components/ErrorState';
 
