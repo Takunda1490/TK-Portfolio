@@ -1,0 +1,362 @@
+================================================================================
+TK PORTFOLIO - PROJECT DOCUMENTATION
+================================================================================
+Generated: 2026-12-19
+Project: TK Portfolio - Full-stack portfolio with admin dashboard
+================================================================================
+
+1. OVERVIEW
+--------------------------------------------------------------------------------
+TK Portfolio is a full-stack personal portfolio website with an admin dashboard
+for managing content. The site showcases projects, services, skills, and contact
+information, with a protected admin area for CRUD operations on all content.
+
+Stack:
+  Frontend:  React 18 + Vite + react-router-dom + react-icons
+  Backend:   Node.js + Express
+  Database:  TiDB Cloud Serverless (MySQL-compatible)
+  Media:     ImageKit CDN (image optimization + uploads)
+  Email:     SMTP via Nodemailer (Gmail)
+  Build:     pnpm workspace (monorepo: server + client packages)
+
+Deployment:
+  Frontend: Cloudflare Pages (Vite build output)
+  Backend:  Render (Node.js web service)
+  DB:       TiDB Cloud Serverless
+
+================================================================================
+2. PROJECT STRUCTURE
+--------------------------------------------------------------------------------
+TK Portfolio/                    # Monorepo root
+  package.json                   # Root workspace config (pnpm workspaces)
+  pnpm-workspace.yaml            # Workspace definition (server, client)
+  render.yaml                    # Render deployment config
+  .env                           # Server environment variables (secrets committed)
+  .env.example                   # Server env template
+  README.md                      # Basic readme
+  documentation.txt              # This file
+
+  client/                        # React frontend (Vite)
+    package.json
+    .env                         # VITE_API_URL=http://localhost:5000/api
+    .env.example                 # (empty - needs population)
+    index.html                   # HTML entry with favicon link
+    vite.config.js / index.css   # Vite config + global CSS
+
+    src/
+      main.jsx                   # React root render
+      App.jsx                    # Router configuration (public + admin routes)
+      api.js                     # API client (fetch wrappers + ImageKit helpers)
+
+      components/                # Shared React components
+        Layout.jsx               # Shell: Navbar + Outlet + Footer + BackToTop
+        Navbar.jsx               # Public navigation (mobile hamburger menu)
+        Footer.jsx               # Footer with social icons
+        BackToTop.jsx            # Scroll-to-top button
+        LoginForm.jsx            # Admin login (password toggle + validation)
+        AdminLayout.jsx          # Admin shell (sidebar + topbar + logout)
+        RequireAuth.jsx          # Route guard (checks /auth/me cookie)
+        ProjectCard.jsx          # Project display card
+        ServiceCard.jsx          # Service display card
+        SkillItem.jsx            # Skill progress bar item
+        ErrorState.jsx           # Error display component
+        Skeleton.jsx             # Skeleton loading placeholders
+        ToastContext.jsx         # Toast notification provider
+        SocialIcon / Icon maps   # react-icons mapping for social/service icons
+
+      pages/                     # Route page components
+        Home.jsx                 # Landing page (hero + embedded sections)
+        About.jsx                # About page (profile + skills)
+        Projects.jsx             # Projects gallery with tech stack filters
+        Services.jsx             # Services grid
+        Contact.jsx              # Contact form (POST /api/contact)
+        Admin.jsx                # (unused stub - "coming soon")
+        AdminDashboard.jsx       # Admin overview (session check)
+        AdminProfile.jsx         # Profile + avatar/resume upload
+        AdminProjects.jsx        # Project CRUD + ImageKit upload
+        AdminServices.jsx        # Service CRUD + reorder
+        AdminSkills.jsx          # Skill CRUD grouped by category
+        AdminSocial.jsx          # Social link CRUD
+        AdminMessages.jsx        # Contact message inbox (read/unread/delete)
+        AdminSettings.jsx        # Site settings (SEO, theme, SMTP display)
+
+      styles/                    # CSS (cascade layers)
+        main.css                 # @import layer order: tokens, base, layout, ...
+        tokens.css               # CSS custom properties (colors, spacing, --header-height)
+        base.css                 # Reset, typography, focus styles
+        layout.css               # .page, .shell, .container, .back-to-top
+        components/*.css         # header, nav, button, card, form, skeleton, toast, footer
+        pages/*.css              # hero(home), about, projects, services, contact, admin
+
+  server/                        # Node.js backend (Express)
+    package.json
+    src/
+      index.js                   # Express app entry (CORS, cookies, routes, static)
+      middleware/
+        auth.js                  # JWT sign/verify, set/clear auth cookie, requireAuth
+      routes/
+        auth.js                  # POST /login, GET /me, POST /logout (+ rate limit)
+        profile.js               # GET/PUT /profile
+        settings.js              # GET/PUT /site_settings
+        projects.js              # CRUD + reorder for projects
+        services.js              # CRUD + reorder for services
+        skills.js                # CRUD for skills
+        social_links.js          # CRUD for social links
+        messages.js              # POST /contact + GET/PATCH/DELETE messages
+        upload.js                # POST /upload (ImageKit via multer memory storage)
+      db/
+        connection.js            # mysql2 pool + testConnection()
+        migrate.js               # Migration runner (up/down/status)
+        migrations/              # 001-009 SQL migration files
+        seed.js                  # Seed script (admin user, sample data)
+
+================================================================================
+3. DATABASE SCHEMA
+--------------------------------------------------------------------------------
+Tables (managed by migrations 001-009):
+
+  migrations          - Migration tracking (id, name, applied_at)
+  users               - id, email, password_hash, role
+  profile             - id, name, title, bio, avatar_url, resume_url, updated_at
+  projects            - id, title, slug, description, tech_stack(JSON),
+                        live_url, repo_url, cover_image, `order`, published,
+                        created_at, updated_at
+  services            - id, title, description, icon, `order`, created_at
+  skills              - id, name, level, category, `order`
+  social_links        - id, platform, url, icon, `order`
+  messages            - id, name, email, subject, body, read_at, created_at
+  site_settings       - `key` (PK), `value`
+
+Authentication:
+  - JWT stored in HttpOnly cookie named "token"
+  - Cookie options: httpOnly, secure (prod), sameSite none/lax, path="/", 7-day maxAge
+  - requireAuth middleware checks cookie or Authorization Bearer header
+
+================================================================================
+4. API ENDPOINTS
+--------------------------------------------------------------------------------
+Public (no auth):
+  GET    /api/health              - Health check
+  GET    /api/projects            - Projects (published only unless admin cookie)
+  GET    /api/projects/:id        - Single project
+  GET    /api/services            - All services
+  GET    /api/services/:id        - Single service
+  GET    /api/skills              - Skills grouped by category
+  GET    /api/skills/:id          - Single skill
+  GET    /api/social-links        - All social links
+  GET    /api/social-links/:id    - Single social link
+  GET    /api/profile             - Profile data
+  GET    /api/messages            - Paginated messages (auth required)
+  POST   /api/contact             - Contact form (rate limited: 10/15min)
+  POST   /api/auth/login          - Login (rate limited: 5/15min) -> sets cookie
+  GET    /api/auth/me             - Session check -> returns user
+  POST   /api/auth/logout         - Clears cookie
+  POST   /api/upload              - ImageKit upload (auth required)
+
+Protected (requireAuth):
+  POST/PUT/DELETE /api/projects
+  PATCH   /api/projects/reorder
+  POST/PUT/DELETE /api/services
+  PATCH   /api/services/reorder
+  POST/PUT/DELETE /api/skills
+  POST/PUT/DELETE /api/social-links
+  PUT     /api/profile
+  GET/PUT /api/settings
+  PATCH/DELETE /api/messages/:id
+
+================================================================================
+5. ENVIRONMENT VARIABLES
+--------------------------------------------------------------------------------
+Server (.env):
+  PORT=5000
+  NODE_ENV=development
+  CLIENT_URL=http://localhost:5173
+
+  DB_HOST=gateway01.ap-southeast-1.prod.aws.tidbcloud.com
+  DB_PORT=4000
+  DB_USER=<user>
+  DB_PASSWORD=<password>
+  DB_NAME=portfolio
+  DB_SSL=true
+
+  JWT_SECRET=<long random string>
+  JWT_EXPIRES_IN=7d
+  ADMIN_EMAIL=admin@yourdomain.com
+  ADMIN_PASSWORD=<change_me>
+
+  IMAGEKIT_PUBLIC_KEY=<public key>
+  IMAGEKIT_PRIVATE_KEY=<private key>
+  IMAGEKIT_URL_ENDPOINT=https://ik.imagekit.io/<id>
+
+  SMTP_HOST=smtp.gmail.com
+  SMTP_PORT=587
+  SMTP_USER=<user@gmail.com>
+  SMTP_PASS=<app password>
+  SMTP_FROM="TK Portfolio <user@gmail.com>"
+  ADMIN_NOTIFY_EMAIL=<user@gmail.com>
+
+Client (.env):
+  VITE_API_URL=http://localhost:5000/api
+
+Security note: .env contains real credentials and is tracked in git. Rotate
+all secrets before any public deployment.
+
+================================================================================
+6. LOCAL DEVELOPMENT
+--------------------------------------------------------------------------------
+Prerequisites: Node.js, pnpm
+
+# Install dependencies (installs both server and client)
+pnpm install
+
+# Terminal 1 - Start server (API on :5000)
+pnpm --filter tk-portfolio-server run dev
+
+# Terminal 2 - Start client (Vite on :5173)
+pnpm --filter tk-portfolio-client run dev
+
+# Database migrations
+pnpm --filter tk-portfolio-server run migrate        # Run pending migrations
+pnpm --filter tk-portfolio-server run migrate:status # Check migration status
+pnpm --filter tk-portfolio-server run seed           # Seed sample data
+
+# Build client for production
+pnpm --filter tk-portfolio-client run build
+
+Access: Client http://localhost:5173  ·  API http://localhost:5000
+Admin login: Navigate to /admin (redirects to /login if not authenticated)
+
+================================================================================
+7. KNOWN ISSUES & FIXES APPLIED
+--------------------------------------------------------------------------------
+The following bugs were identified and fixed (commits on main):
+
+  a) SkeletonLine not imported (ReferenceError crash)
+     Files: AdminDashboard, AdminMessages, AdminServices, AdminSocial,
+            AdminProfile, AdminSettings, AdminSkills, Contact, Services
+     Fix: Added `import { SkeletonLine, SkeletonBlock } from '../components/Skeleton'`
+     Impact: Admin pages and Contact/Services pages crashed on load with
+             "ReferenceError: SkeletonLine is not defined"
+
+  b) AdminProfile loading state stuck
+     File: client/src/pages/AdminProfile.jsx
+     Fix: Added .finally(() => setLoading(false)) to fetch chain
+     Impact: Profile page stuck on skeleton forever after successful load
+
+  c) Contact loading state stuck
+     File: client/src/pages/Contact.jsx
+     Fix: Changed useState(true) -> useState(false) (no async load needed)
+     Impact: Contact form never rendered (stuck on skeleton)
+
+  d) AdminSocial wrong fetch/state
+     File: client/src/pages/AdminSocial.jsx
+     Fix: Changed fetchSettings/setSettings -> fetchSocialLinks/setLinks
+     Impact: AdminSocial page crashed with ReferenceError/TypeError on load
+
+  e) AdminLayout double logout navigation
+     File: client/src/components/AdminLayout.jsx
+     Fix: Removed redundant navigate('/login') from catch block
+     Impact: Minor - double navigation on failed logout
+
+  f) Server DB connection unhandled rejection
+     File: server/src/index.js
+     Fix: Added .catch() to testConnection() that logs error and exits
+     Impact: Server would exit silently if TiDB unreachable
+
+  g) Header overlap on non-home pages
+     File: client/src/styles/layout.css
+     Fix: Changed .page padding-top from 2rem to var(--header-height) (80px)
+     Impact: Content on About/Projects/Services/Contact/admin pages was hidden
+             behind the fixed-position navbar
+
+  h) render.yaml startCommand used npm instead of pnpm
+     File: render.yaml
+     Fix: Changed `npm run migrate && npm run start` -> `pnpm run migrate && pnpm run start`
+     Impact: Render deployment would fail (no npm scripts defined)
+
+================================================================================
+8. ADMIN WORKFLOW
+--------------------------------------------------------------------------------
+1. Navigate to /admin -> redirected to /login if no valid auth cookie
+2. Login with ADMIN_EMAIL / ADMIN_PASSWORD from .env
+3. Dashboard shows session status (via /api/auth/me)
+4. Manage content:
+   - Profile: Edit name, title, bio; upload avatar/resume to ImageKit
+   - Projects: CRUD + drag-to-reorder + cover image upload to ImageKit
+   - Services: CRUD + drag-to-reorder
+   - Skills: CRUD grouped by category (Languages, Frontend, Backend, Tools, Other)
+   - Social Links: CRUD with icon picker (react-icons)
+   - Messages: View contact submissions, mark read/unread, delete
+   - Settings: Edit site metadata, theme colors, SMTP display info
+5. Logout clears the auth cookie and redirects to /login
+
+================================================================================
+9. CSS ARCHITECTURE
+--------------------------------------------------------------------------------
+Cascade layers (main.css):
+  @layer tokens, base, layout, components, pages, utilities
+
+  tokens.css   - CSS custom properties (--accent, --header-height: 80px, etc.)
+  base.css     - Reset, typography, focus-visible, skip link
+  layout.css   - .page, .container, .section, .back-to-top
+  components   - header (position: fixed, z-index 100), nav, button, card, etc.
+  pages        - hero/home, about, projects, services, contact, admin
+  utilities    - Highest priority overrides
+
+Key layout values:
+  --header-height: 80px   (must match .page padding-top to avoid overlap)
+  Header: position: fixed, top: 0, z-index: 100
+  .page: padding-top: var(--header-height), min-height: 100dvh
+
+================================================================================
+10. DEPLOYMENT (Render)
+--------------------------------------------------------------------------------
+render.yaml defines a single web service "tk-portfolio-api":
+
+  Build:  npm install -g pnpm
+          cd server && pnpm install
+          cd ../client && pnpm install && pnpm run build
+  Start:  cd server && pnpm run migrate && pnpm run start
+  Health: /api/health
+
+  Build also builds the client Vite output into client/dist, which Express
+  serves statically in production (index.js lines 50-55).
+
+  All secrets must be added as Render environment variables (sync: false for
+  sensitive values; JWT_SECRET is auto-generated).
+
+================================================================================
+11. SECURITY NOTES
+--------------------------------------------------------------------------------
+- .env contains production credentials (DB password, SMTP pass, ImageKit keys,
+  JWT secret) and is committed to git. Rotate all secrets before public use.
+- JWT_SECRET default is "change_me_to_a_long_random_string" - must be changed.
+- ADMIN_PASSWORD default is "change_me" - must be changed.
+- Auth cookie is HttpOnly with secure flag in production.
+- CORS is configured with CLIENT_URL and credentials: true.
+- Contact form is rate-limited (10 requests per 15 minutes).
+- Login is rate-limited (5 attempts per 15 minutes).
+- Express helmet and express-rate-limit middleware are used.
+
+================================================================================
+12. TECH STACK SUMMARY
+--------------------------------------------------------------------------------
+  React 18.3.1          - Frontend UI library
+  Vite 5.3.1            - Build tool / dev server
+  react-router-dom 6.23 - Client-side routing
+  react-icons 5.7.0     - Icon library (Fa*, Fi* sets)
+  Express 4.19.2        - Backend framework
+  mysql2 3.10.0         - TiDB/MySQL client
+  jsonwebtoken 9.0.2    - JWT authentication
+  bcryptjs 2.4.3        - Password hashing
+  nodemailer 6.9.13     - SMTP email
+  imagekit 5.0.1        - Image CDN + uploads
+  multer 1.4.5          - File upload handling
+  express-rate-limit    - Rate limiting
+  helmet 7.1.0          - Security headers
+  cookie-parser         - Cookie parsing
+  pnpm                  - Package manager / monorepo
+
+================================================================================
+END OF DOCUMENTATION
+================================================================================
